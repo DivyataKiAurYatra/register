@@ -73,6 +73,8 @@
   .btn-upi { display:block; background:var(--accent); color:#fff; font-weight:700; font-size:17px; padding:14px 16px; border-radius:10px; text-align:center; text-decoration:none; margin-top:10px; box-shadow:0 2px 6px rgba(0,0,0,.2); }
   .btn-upi .hi { color:#fff; }
   .check { display:flex; gap:10px; margin:10px 0; align-items:flex-start; }
+  ol.decl { margin:10px 0 4px; padding-left:22px; line-height:1.5; }
+  ol.decl li { margin-bottom:8px; }
   .check input { width:18px; height:18px; margin-top:3px; accent-color:var(--accent); flex:none; }
   .firm { display:block; margin:12px 0 4px; padding:12px 14px; border:2px solid #c62828; background:#fdecea; color:#7f1d1d; border-radius:8px; font-size:15px; text-align:left; }
   .firm .hi { color:#7f1d1d; }
@@ -212,10 +214,13 @@
       <h2 id="declH">Declaration <small>घोषणा</small></h2>
       <label class="f" for="notes">Anything we should know? (health, diet, help needed) <span class="hi">कोई विशेष जानकारी</span></label>
       <textarea id="notes" name="notes" rows="2"></textarea>
-      <label class="check"><input type="checkbox" name="d1" required><span>The information I have given is correct, for everyone in this form. <span class="hi">दी गई जानकारी सही है।</span></span></label>
-      <label class="check"><input type="checkbox" name="d2" required><span>We will attend at our own risk and will take care of our own health and medicines. <span class="hi">हम अपनी ज़िम्मेदारी पर आ रहे हैं और अपने स्वास्थ्य व दवाइयों का ध्यान स्वयं रखेंगे।</span></span></label>
-      <label class="check"><input type="checkbox" name="d3" required><span>We will follow the venue rules: vegetarian food, no alcohol or smoking, program timings. <span class="hi">हम स्थल के नियमों का पालन करेंगे: केवल शाकाहारी भोजन, शराब या धूम्रपान नहीं, कार्यक्रम के समय का पालन।</span></span></label>
-      <label class="check"><input type="checkbox" name="d4" required><span>We agree that photos and videos taken at the program may be used by PSSM. <span class="hi">हम सहमत हैं कि कार्यक्रम में ली गई फ़ोटो और वीडियो का उपयोग PSSM कर सकता है।</span></span></label>
+      <ol class="decl">
+        <li>The information I have given is correct, for everyone in this form. <span class="hi">दी गई जानकारी सही है।</span></li>
+        <li>We will attend at our own risk and will take care of our own health and medicines. <span class="hi">हम अपनी ज़िम्मेदारी पर आ रहे हैं और अपने स्वास्थ्य व दवाइयों का ध्यान स्वयं रखेंगे।</span></li>
+        <li>We will follow the venue rules: vegetarian food, no alcohol or smoking, program timings. <span class="hi">हम स्थल के नियमों का पालन करेंगे: केवल शाकाहारी भोजन, शराब या धूम्रपान नहीं, कार्यक्रम के समय का पालन।</span></li>
+        <li>We agree that photos and videos taken at the program may be used by PSSM. <span class="hi">हम सहमत हैं कि कार्यक्रम में ली गई फ़ोटो और वीडियो का उपयोग PSSM कर सकता है।</span></li>
+      </ol>
+      <label class="check"><input type="checkbox" name="d1" required><span><b>I agree to all of the above, for everyone in this form.</b> <span class="hi">मैं इस फ़ॉर्म के सभी लोगों की ओर से ऊपर दी गई सभी बातों से सहमत हूँ।</span></span></label>
       <div id="err" class="error" role="alert"></div>
       <button class="btn-main" id="submitBtn" type="submit">Submit registration</button>
     </section>
@@ -721,7 +726,7 @@
     if (!ms.some(function (m, k) { return !isChild(k); })) return 'At least one person must be above ' + (cfg.childAge || 6) + ' years.';
     if (priced() && d.utr && !/^\d{12}$/.test(String(d.utr))) { $('utr').focus(); return 'UPI transaction ID must be 12 digits, or leave it empty to pay later.'; }
     if (payShotBusy) return 'The payment screenshot is still being prepared. Please wait a moment.';
-    if (!(d.d1 && d.d2 && d.d3 && d.d4)) return 'Please tick all the declarations.';
+    if (!d.d1) return 'Please tick the declaration box. · कृपया घोषणा वाला बॉक्स टिक करें।';
     return '';
   }
 
