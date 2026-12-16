@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Registration for Divyata ki Aur Yatra, 11 to 14 Feb 2027, Khatu Shyam Ji">
+<title>Divyata ki Aur Yatra · Registration</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root { --ink:#2a1d14; --muted:#6b5a4c; --line:#e7d9cc; --bg:#fbf7f2; --card:#fff; --accent:#b4531c; --accent-soft:#fbeee4; --ok:#2f7d4f; --err:#b3261e; }
+  * { box-sizing:border-box; min-width:0; }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:linear-gradient(160deg,#8e3b12,#c8692a); color:#fff; padding:18px 18px 24px; }
+  .wrap { max-width:680px; margin:0 auto; }
+  header .hi { font-size:15px; opacity:.9; }
+  header h1 { margin:2px 0 6px; font-size:28px; line-height:1.2; }
+  header p { margin:4px 0; font-size:15px; opacity:.95; }
+  main { padding:16px 14px 48px; }
+  section.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 16px; margin:14px 0; }
+  h2 { font-size:18px; margin:0 0 12px; }
+  h2 small { font-weight:normal; color:var(--muted); font-size:14px; }
+  label.f { display:block; margin:12px 0 4px; font-weight:600; font-size:15px; }
+  .hi { font-weight:normal; color:var(--muted); }
+  header .hi { color:#fff; }
+  .req::after { content:" *"; color:var(--err); }
+  input[type=text],input[type=tel],input[type=email],input[type=number],input[type=date],select,textarea {
+    width:100%; padding:11px 12px; font:inherit; border:1px solid #cdbcad; border-radius:8px; background:#fff; color:var(--ink); }
+  input[type=file] { width:100%; font:inherit; padding:10px; border:1px dashed #cdbcad; border-radius:8px; background:#fff; }
+  input:focus,select:focus,textarea:focus { outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent); }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:0 12px; }
+  @media (max-width:520px){ .row { grid-template-columns:1fr; } header h1 { font-size:24px; } }
+  .help { font-size:13px; color:var(--muted); margin-top:4px; }
+  .opts { display:grid; gap:8px; }
+  .opt { display:flex; gap:10px; align-items:flex-start; padding:12px; border:1px solid var(--line); border-radius:10px; cursor:pointer; }
+  .opt:has(input:checked) { border-color:var(--accent); background:var(--accent-soft); }
+  .opt.off { opacity:.45; cursor:not-allowed; }
+  .opt.off .capnote { color:#b3261e; font-weight:600; }
+  .capnote { font-size:13px; color:#555; }
+  .rate { font-size:13px; color:#7a3d00; font-weight:600; }
+  .camrow { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+  .btn-cam { background:#fff; color:var(--accent); border:2px solid var(--accent); font-weight:700; padding:10px 14px; border-radius:8px; font:inherit; font-weight:700; cursor:pointer; }
+  .locked { opacity:.45; }
+  .locked > :not(.lockmsg) { pointer-events:none; user-select:none; }
+  .lockmsg { display:none; margin:0 0 10px; padding:8px 12px; border-radius:8px; background:#fff3cd; color:#7a4b00; font-size:14px; font-weight:600; }
+  .locked > .lockmsg { display:block; }
+  .opt input { margin-top:4px; accent-color:var(--accent); width:18px; height:18px; flex:none; }
+  .opt .price { margin-left:auto; font-weight:700; font-size:14px; flex:none; max-width:84px; text-align:right; }
+  .hidden { display:none !important; }
+  .acw { position:relative; }
+  .ac-list { position:absolute; left:0; right:0; top:100%; z-index:30; background:#fff; border:1px solid var(--line); border-radius:8px; margin-top:2px; max-height:280px; overflow:auto; box-shadow:0 6px 18px rgba(0,0,0,.12); }
+  .ac-item { padding:10px 12px; cursor:pointer; font-size:15px; border-bottom:1px solid var(--line); }
+  .ac-item:last-child { border-bottom:0; }
+  .ac-item small { color:var(--muted); margin-left:4px; }
+  .ac-item.on, .ac-item:hover { background:var(--accent-soft); }
+  .tabs { display:flex; gap:6px; flex-wrap:wrap; margin:4px 0 0; }
+  .tab { background:#fff; border:1px solid #cdbcad; border-radius:999px; padding:8px 14px; font:inherit; font-size:15px; cursor:pointer; color:var(--ink); }
+  .tab[aria-selected=true] { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .tab.bad { border-color:var(--err); color:var(--err); }
+  .tab.bad[aria-selected=true] { background:var(--err); color:#fff; }
+  .tab .tick { margin-left:4px; }
+  .member { border-top:1px solid var(--line); margin-top:12px; padding-top:4px; }
+  .pay { display:grid; grid-template-columns:auto 1fr; gap:16px; align-items:center; background:var(--accent-soft); border-radius:10px; padding:14px; }
+  @media (max-width:520px){ .pay { grid-template-columns:1fr; justify-items:center; text-align:center; } }
+  #qr { background:#fff; padding:8px; border-radius:8px; width:156px; height:156px; }
+  .amount { font-size:26px; font-weight:800; }
+  .breakdown { font-size:13px; color:var(--muted); }
+  .upi { font-family:ui-monospace,Menlo,monospace; background:#fff; padding:2px 8px; border-radius:6px; border:1px solid var(--line); }
+  button,.btn { font:inherit; border:0; border-radius:8px; padding:10px 14px; cursor:pointer; }
+  .btn-ghost { background:#fff; border:1px solid #cdbcad; color:var(--ink); text-decoration:none; display:inline-block; }
+  .btn-main { background:var(--accent); color:#fff; font-weight:700; width:100%; padding:14px; font-size:17px; }
+  .btn-main:disabled { opacity:.6; cursor:wait; }
+  .btn-next { background:var(--accent); color:#fff; font-weight:700; padding:12px 22px; font-size:16px; box-shadow:0 2px 6px rgba(0,0,0,.18); }
+  .btn-upi { display:block; background:var(--accent); color:#fff; font-weight:700; font-size:17px; padding:14px 16px; border-radius:10px; text-align:center; text-decoration:none; margin-top:10px; box-shadow:0 2px 6px rgba(0,0,0,.2); }
+  .btn-upi .hi { color:#fff; }
+  .check { display:flex; gap:10px; margin:10px 0; align-items:flex-start; }
+  .check input { width:18px; height:18px; margin-top:3px; accent-color:var(--accent); flex:none; }
+  .firm { display:block; margin:12px 0 4px; padding:12px 14px; border:2px solid #c62828; background:#fdecea; color:#7f1d1d; border-radius:8px; font-size:15px; text-align:left; }
+  .firm .hi { color:#7f1d1d; }
+  .notice { border-left:4px solid var(--accent); background:var(--accent-soft); padding:10px 12px; border-radius:6px; font-size:14px; margin:10px 0; }
+  .error { color:var(--err); font-weight:600; margin:10px 0; }
+  .ok { color:var(--ok); font-size:13px; margin-top:4px; }
+  .ageerr { color:#b3261e; font-size:14px; font-weight:600; margin-top:6px; }
+  .ageerr:empty { display:none; }
+  .done { text-align:center; padding:30px 16px; }
+  .done .id { font-size:30px; font-weight:800; color:var(--accent); letter-spacing:1px; }
+  .banner { margin:0 auto 14px; max-width:520px; }
+  .banner img { display:block; width:100%; aspect-ratio:1043/607; height:auto; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.25); }
+  .flyer img { display:block; width:100%; max-width:560px; height:auto; margin:0 auto; border-radius:8px; }
+  .count { font-size:13px; color:var(--err); margin-top:2px; min-height:1em; }
+  .modal { position:fixed; inset:0; background:rgba(0,0,0,.45); display:flex; align-items:center; justify-content:center; padding:16px; z-index:10; }
+  .modal .box { background:#fff; border-radius:12px; padding:20px; max-width:420px; width:100%; box-shadow:0 8px 30px rgba(0,0,0,.3); }
+  .modal .box p { margin:0 0 14px; }
+  footer { font-size:13px; color:var(--muted); text-align:center; padding:0 16px 30px; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="banner hidden" id="bannerBox"><img id="banner" alt="दिव्यता की ओर यात्रा · Divyata ki Aur Yatra · 11-14 February 2027 · Khatu Shyam Ji"></div>
+  <div class="hi">दिव्यता की ओर यात्रा · निःशुल्क आवासीय ध्यान कार्यशाला</div>
+  <h1>Divyata ki Aur Yatra</h1>
+  <p><b>11 to 14 February 2027</b> · Free 4-day residential meditation workshop</p>
+  <p>Khatu Bagh Resort, Ringas Road, near Toran Gate, Khatu Shyam Ji, Sikar, Rajasthan</p>
+  <p style="font-size:13px;opacity:.85">Pyramid Spiritual Societies Movement (PSSM) India</p>
+</div></header>
+
+<main class="wrap">
+  <div id="loading" class="notice">Loading…</div>
+  <div id="closed" class="card hidden"><h2>Registration is closed</h2><p>Please call the helplines below.</p></div>
+
+  <form id="reg" class="hidden" novalidate>
+    <section class="card" id="s1">
+      <h2>1. Contact <small>संपर्क</small></h2>
+      <p class="help" style="margin-top:-6px">One form for up to 5 adults coming together, with their children. One WhatsApp number (and email, if you have one) for the whole group.</p>
+      <label class="f req" for="contactName">Your full name (person filling this form) <span class="hi">फॉर्म भरने वाले का पूरा नाम</span></label>
+      <input id="contactName" name="contactName" type="text" autocomplete="name" required>
+      <div class="row">
+        <div><label class="f req" for="phone">WhatsApp number <span class="hi">व्हाट्सएप नंबर</span></label>
+          <input id="phone" name="phone" type="tel" inputmode="numeric" placeholder="10 digits" maxlength="10" required><div class="count" id="phoneCount"></div></div>
+        <div><label class="f" for="email">Email (optional) <span class="hi">ईमेल (वैकल्पिक)</span></label>
+          <input id="email" name="email" type="email" autocomplete="email">
+          <div class="help">Confirmations come on WhatsApp, and by email if you give one.</div></div>
+      </div>
+      <div class="row">
+        <div><label class="f req" for="city">City / town <span class="hi">शहर / कस्बा</span></label>
+          <div class="acw"><input id="city" name="city" type="text" required autocomplete="off" placeholder="Start typing, e.g. Jaipur">
+            <div class="ac-list hidden" id="cityList" role="listbox"></div></div>
+          <div class="help">Not in the list? Type your town and choose the state.<br><span class="hi">सूची में नहीं है? अपना कस्बा लिखें और राज्य चुनें।</span></div></div>
+        <div><label class="f req" for="state">State <span class="hi">राज्य</span></label>
+          <select id="state" name="state" required><option value="">Select</option></select></div>
+      </div>
+      <div class="row">
+        <div><label class="f req" for="emName">Emergency contact name <span class="hi">आपातकालीन संपर्क का नाम</span></label>
+          <input id="emName" name="emName" type="text" required></div>
+        <div><label class="f req" for="emRel">Relation <span class="hi">संबंध</span></label>
+          <select id="emRel" name="emRel" required><option value="">Select</option><option>Father</option><option>Mother</option><option>Wife</option><option>Husband</option><option>Son</option><option>Daughter</option><option>Brother</option><option>Sister</option><option>Friend</option><option>Other</option></select></div>
+      </div>
+      <div class="row">
+        <div><label class="f req" for="emPhone">Emergency number <span class="hi">आपातकालीन नंबर</span></label>
+          <input id="emPhone" name="emPhone" type="tel" inputmode="numeric" placeholder="10 digits" maxlength="10" required><div class="count" id="emPhoneCount"></div></div>
+      </div>
+    </section>
+
+    <section class="card" id="s2">
+      <div class="lockmsg">🔒 Please fill section 1 (Contact) first. · पहले सेक्शन 1 (संपर्क) भरें।</div>
+      <h2>2. Stay <small>ठहरने की व्यवस्था</small></h2>
+      <div class="notice" style="margin-top:-4px"><b>All prices below are for the full 4 days (11 to 14 Feb), not per night.</b> Shared room: price per person for 4 days. Whole room: one price for the room for 4 days.<br>
+        <span class="hi"><b>नीचे दिए सभी शुल्क पूरे 4 दिनों (11 से 14 फ़रवरी) के लिए हैं, प्रति रात नहीं।</b> साझा कमरा: प्रति व्यक्ति 4 दिनों का शुल्क। पूरा कमरा: 4 दिनों के लिए पूरे कमरे का एक शुल्क।</span></div>
+      <p class="help">Stay: 11 Feb 11 AM to 14 Feb 12 PM.
+        Children up to 6 years stay with their parents at no charge; in shared rooms you can book a separate cot or mattress for a child at the same price. One child per adult; 7 years and above count as adults.
+        <span class="hi">6 वर्ष तक के बच्चे माता-पिता के साथ निःशुल्क रहेंगे; साझा कमरे में बच्चे के लिए अलग पलंग या गद्दा उसी शुल्क पर ले सकते हैं। एक वयस्क के साथ एक बच्चा; 7 वर्ष और उससे ऊपर वयस्क माने जाएँगे।</span></p>
+      <div class="row">
+        <div><label class="f req" for="adults">People aged 7 and above, including you <span class="hi">7 वर्ष और उससे अधिक आयु के लोग, आप सहित</span></label>
+          <select id="adults" name="adults" required><option value="">Select</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+        <div><label class="f req" for="kids">Children aged 6 and below <span class="hi">6 वर्ष और उससे कम आयु के बच्चे</span></label>
+          <select id="kids" name="kids"><option>0</option></select></div>
+      </div>
+      <div class="help" id="roomContact"></div>
+      <label class="f req">Where would you like to stay? <span class="hi">कहाँ ठहरना चाहेंगे?</span></label>
+      <div id="stays" class="opts" role="radiogroup" aria-label="Stay"></div>
+      <div id="stayNote" class="notice hidden"></div>
+      <div class="row">
+        <div><label class="f req" for="arrival">Arrival <span class="hi">आगमन</span></label>
+          <select id="arrival" name="arrival" required><option value="">Select</option><option>10 Feb, evening</option><option>11 Feb, morning</option><option>11 Feb, afternoon</option><option>Later</option></select></div>
+        <div><label class="f req" for="departure">Departure <span class="hi">प्रस्थान</span></label>
+          <select id="departure" name="departure" required><option value="">Select</option><option>14 Feb, after program</option><option>14 Feb, evening</option><option>15 Feb</option><option>Earlier</option></select></div>
+      </div>
+      <label class="f req" for="travel">How are you travelling? <span class="hi">यात्रा का साधन</span></label>
+      <select id="travel" name="travel" required><option value="">Select</option><option>Own car</option><option>Taxi / Cab</option><option>Bus</option><option>Train to Ringas</option></select>
+    </section>
+
+    <section class="card hidden" id="peopleSection">
+      <div class="lockmsg">🔒 Please complete section 2 (Stay) first. · पहले सेक्शन 2 (ठहरना) पूरा करें।</div>
+      <h2>3. People <small>सदस्यों की जानकारी</small></h2>
+      <p class="help" style="margin-top:-6px">Fill one tab for each person, with age and phone number. Upload a clear photo of each adult's ID (Aadhaar, voter ID, driving licence, passport). For children the ID is optional.<br><span class="hi">हर वयस्क के पहचान पत्र की साफ़ फोटो अपलोड करें। बच्चों के लिए वैकल्पिक।</span></p>
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <div id="members"></div>
+    </section>
+
+    <section class="card hidden" id="paySection">
+      <div class="lockmsg">🔒 Please complete section 3 (People) first. · पहले सेक्शन 3 (सदस्य) पूरा करें।</div>
+      <h2>4. Payment <small>भुगतान</small></h2>
+      <div class="notice" style="margin-top:0;font-size:15px"><b>How to pay · भुगतान कैसे करें</b><br>Choose your stay first, then pay the amount shown. After paying, copy the 12-digit <b>UPI transaction ID (UTR / UPI Ref No.)</b> from your payment app and enter it below, or upload the payment screenshot.<br>
+        <span class="hi">पहले रहने का विकल्प चुनें, फिर दिखाई गई राशि का भुगतान करें। भुगतान के बाद अपने पेमेंट ऐप से 12 अंकों का <b>UPI ट्रांज़ैक्शन आईडी (UTR / UPI Ref No.)</b> नीचे भरें, या भुगतान का स्क्रीनशॉट अपलोड करें।</span></div>
+      <div class="pay">
+        <div id="qr" aria-label="UPI QR code"></div>
+        <div>
+          <div class="help">Amount to pay <span class="hi">देय राशि</span></div>
+          <div class="amount">Rs <span id="amt">0</span></div>
+          <div class="breakdown" id="breakdown"></div>
+          <div style="margin:6px 0">UPI ID: <span class="upi" id="upiId"></span> <button type="button" class="btn-ghost" id="copyUpi" style="padding:4px 10px">Copy</button></div>
+          <div class="help">Name <span class="hi">नाम</span>: <span id="payee"></span></div>
+          <a id="upiLink" class="btn-upi">₹ Pay with a UPI app <span class="hi">· UPI ऐप से भुगतान करें</span></a>
+          <div class="help">On a phone, tap the button. On a computer, scan the QR.<br>फ़ोन पर बटन दबाएँ। कंप्यूटर पर QR कोड स्कैन करें।</div>
+        </div>
+      </div>
+      <div class="firm" id="shotBox"></div>
+      <div class="row">
+        <div><label class="f" for="utr">UPI transaction ID (12 digits) <span class="hi">UTR नंबर (12 अंक)</span></label><input id="utr" name="utr" type="text" inputmode="numeric" maxlength="12"><div class="count" id="utrCount"></div></div>
+        <div><label class="f" for="paid">Amount paid (Rs) <span class="hi">भुगतान राशि</span></label><input id="paid" name="paid" type="number" min="1"></div>
+      </div>
+      <div><label class="f" for="payShot">Or upload the payment screenshot <span class="hi">या भुगतान का स्क्रीनशॉट अपलोड करें</span></label><input id="payShot" type="file" accept="image/*,application/pdf"><div class="help" id="payShotOk"></div></div>
+      <div class="row">
+        <div><label class="f" for="payer">Name of the person who paid <span class="hi">भुगतानकर्ता का नाम</span></label><input id="payer" name="payer" type="text"></div>
+        <div><label class="f" for="payDate">Payment date <span class="hi">भुगतान तिथि</span></label><input id="payDate" name="payDate" type="date"></div>
+      </div>
+      <p class="help">Room payment is non-refundable and non-transferable. This is separate from the anna prasadam donation.<br>
+        <span class="hi">कमरे का भुगतान न वापस होगा, न किसी और के नाम होगा। यह अन्न प्रसादम दान से अलग है।</span></p>
+    </section>
+
+    <section class="card" id="sDecl">
+      <div class="lockmsg">🔒 Please complete the sections above first. · पहले ऊपर के सेक्शन पूरे करें।</div>
+      <h2 id="declH">Declaration <small>घोषणा</small></h2>
+      <label class="f" for="notes">Anything we should know? (health, diet, help needed) <span class="hi">कोई विशेष जानकारी</span></label>
+      <textarea id="notes" name="notes" rows="2"></textarea>
+      <label class="check"><input type="checkbox" name="d1" required><span>The information I have given is correct, for everyone in this form. <span class="hi">दी गई जानकारी सही है।</span></span></label>
+      <label class="check"><input type="checkbox" name="d2" required><span>We will attend at our own risk and will take care of our own health and medicines. <span class="hi">हम अपनी ज़िम्मेदारी पर आ रहे हैं और अपने स्वास्थ्य व दवाइयों का ध्यान स्वयं रखेंगे।</span></span></label>
+      <label class="check"><input type="checkbox" name="d3" required><span>We will follow the venue rules: vegetarian food, no alcohol or smoking, program timings. <span class="hi">हम स्थल के नियमों का पालन करेंगे: केवल शाकाहारी भोजन, शराब या धूम्रपान नहीं, कार्यक्रम के समय का पालन।</span></span></label>
+      <label class="check"><input type="checkbox" name="d4" required><span>We agree that photos and videos taken at the program may be used by PSSM. <span class="hi">हम सहमत हैं कि कार्यक्रम में ली गई फ़ोटो और वीडियो का उपयोग PSSM कर सकता है।</span></span></label>
+      <div id="err" class="error" role="alert"></div>
+      <button class="btn-main" id="submitBtn" type="submit">Submit registration</button>
+    </section>
+  </form>
+
+  <section class="card done hidden" id="done">
+    <div style="font-size:15px;color:var(--muted)">Registration received · पंजीकरण प्राप्त हुआ</div>
+    <div class="id" id="doneId"></div>
+    <p id="doneMsg"></p>
+    <p id="donePay" class="hidden"><a id="payLink" class="btn btn-main" style="display:inline-block;width:auto;text-decoration:none">Pay now · अभी भुगतान करें</a></p>
+    <p class="help" id="doneHelp">Please save this Form No.</p>
+  </section>
+
+  <section class="card flyer hidden" id="flyerBox">
+    <h2 style="text-align:center">हमारे दिव्य मार्गदर्शक <small>· Our guides</small></h2>
+    <img id="flyer" alt="Event flyer: Brahmarshi Premnath, Dhyanratna P.V. Rama Raju, Pyramid Masters Shampa Mukherjee, Madhavi Nadela, Suvarna Subbi and Pallavi">
+  </section>
+</main>
+<div class="modal hidden" id="modal" role="alertdialog" aria-modal="true" aria-labelledby="modalMsg"><div class="box"><p id="modalMsg"></p><button type="button" class="btn-main" id="modalOk">OK</button></div></div>
+<footer><div>Helplines: <span id="help">8320274592, 8291559540, 9509359945, 9926790676</span></div></footer>
+
+<script>
+{
+  var PREVIEW = {
+    open: true, upiId: '8291559540@pnb', payee: 'Kanchan Sachin Gupta', maxPeople: 5,
+    helplines: '8320274592, 8291559540, 9509359945, 9926790676', accommodationContact: 'Pooja Kothari ji (7990430090)', payShotContact: 'Jugal Kothari ji (9381333750)', maxAdults: 5,
+    options: [
+      { code:'KB-BED', label:'Cot', labelHi:'पलंग', type:'Sharing', price:4400, property:'Khatu Bagh' },
+      { code:'KB-MAT', label:'Mattress', labelHi:'गद्दा', type:'Sharing', price:3300, property:'Khatu Bagh' },
+      { code:'JB-BED', label:'Cot', labelHi:'पलंग', type:'Sharing', price:3300, property:'Jangid Bhavan' },
+      { code:'JB-MAT', label:'Mattress', labelHi:'गद्दा', type:'Sharing', price:2200, property:'Jangid Bhavan' },
+      { code:'SH-DBL', label:'Sanvariya Hotel: 2-cot room', labelHi:'सांवरिया होटल: 2 पलंग का कमरा', type:'Family', price:7000, cap:2, note:'Families and groups · whole room · children up to 6 stay free with parents' },
+      { code:'SH-TRP', label:'Sanvariya Hotel: 3-cot room', labelHi:'सांवरिया होटल: 3 पलंग का कमरा', type:'Family', price:10000, cap:3, note:'Families and groups · whole room · children up to 6 stay free with parents' },
+      { code:'SH-FOUR', label:'Sanvariya Hotel: 4-cot room', labelHi:'सांवरिया होटल: 4 पलंग का कमरा', type:'Family', price:14000, cap:4, note:'Families and groups · whole room · children up to 6 stay free with parents' },
+    ], childAge: 6
+  };
+  // Jai, 16 Dec: Jangid Bhavan (cheaper) first.
+  var PROPS = { JB: ['Jangid Bhavan (dharamshala)', 'जांगिड़ भवन (धर्मशाला)', 'Short distance from the venue'], KB: ['Khatu Bagh Resort', 'खाटू बाग रिसॉर्ट', 'Program venue'] };
+  var PROP_ORDER = ['JB', 'KB', 'SH'];
+  var adults = 0, kids = 0;
+  var RELS = ['Father', 'Mother', 'Wife', 'Husband', 'Son', 'Daughter', 'Brother', 'Sister', 'Friend', 'Other'];
+  var ID_TYPES = ['Aadhaar card', 'Voter ID', 'Driving licence', 'Passport', 'PAN card', 'School ID / birth certificate (child)', 'Other photo ID'];
+  // Hosted on GitHub Pages (16 Dec, Jai): the page talks to the Google script in the background as a JSON API.
+  var API = 'https://script.google.com/macros/s/AKfycbySzB0b8Q5dp2IllSGpFJ1j4fBbq6uEvWqszw7YmOMp3525XnEtVcjMM7vBmHbMtKpq/exec';
+  var live = true;
+  function api(fn, arg, retry) {
+    var body = JSON.stringify({ app: 'reg', fn: fn, arg: arg === undefined ? null : arg });
+    var send = function () { return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body }).then(function (r) { return r.json(); }); };
+    var p = retry ? send().catch(function () { return new Promise(function (r) { setTimeout(r, 900); }).then(send); }) : send();
+    return p.then(function (j) {
+      if (j && j.ok) return j.result;
+      throw new Error((j && j.error) || 'Something went wrong. Please try again.');
+    }, function () { throw new Error('Could not reach the server. Please check your internet and try again.'); });
+  }
+  var cfg, stays = [], stay = null, count = 0, active = 0, files = [];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var money = function (n) { return Number(n).toLocaleString('en-IN'); };
+
+  /* City search (Jai, 13 Dec): type 2+ letters, pick a city, the state fills in. Towns not in the list can still be typed. */
+  var STATES = ["Andaman and Nicobar Islands", "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chandigarh", "Chhattisgarh", "Dadra and Nagar Haveli and Daman and Diu", "Delhi", "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jammu and Kashmir", "Jharkhand", "Karnataka", "Kerala", "Ladakh", "Lakshadweep", "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Puducherry", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal"];
+  var CITY_DATA = "Achalpur|20;Achhnera|33;Adalaj|10;Adilabad|31;Adityapur|14;Adoni|1;Adoor|16;Adra|35;Adyar|15;Afzalpur|15;Agartala|32;Agra|33;Ahmedabad|10;Ahmednagar|20;Aizawl|23;Ajmer|28;Akola|20;Akot|20;Alappuzha|16;Aligarh|33;Alipurduar|35;Alirajpur|19;Allahabad|33;Alwar|28;Amalapuram|1;Amalner|20;Ambejogai|20;Ambikapur|6;Amravati|20;Amreli|10;Amritsar|27;Amroha|33;Anakapalle|1;Anand|10;Anantapur|1;Anantnag|13;Anjangaon|20;Anjar|10;Ankleshwar|10;Arakkonam|30;Arambagh|35;Araria|4;Arrah|4;Arsikere|15;Aruppukkottai|30;Arvi|20;Arwal|4;Asansol|35;Asarganj|4;Ashok Nagar|19;Athni|15;Attingal|16;Aurangabad|20;Aurangabad|4;Azamgarh|33;Bagaha|4;Bageshwar|34;Bahadurgarh|11;Baharampur|35;Bahraich|33;Balaghat|19;Balangir|25;Baleshwar Town|25;Ballari|15;Balurghat|35;Bangalore|15;Bankura|35;Bapatla|1;Baramula|13;Barbil|25;Bargarh|25;Barh|4;Baripada Town|25;Barmer|28;Barnala|27;Baroda|10;Barpeta|3;Batala|27;Bathinda|27;Begusarai|4;Belagavi|15;Bellampalle|31;Belonia|32;Bengaluru|15;Bettiah|4;Bhabua|4;Bhadrachalam|31;Bhadrak|25;Bhagalpur|4;Bhainsa|31;Bharatpur|28;Bharuch|10;Bhatapara|6;Bhavnagar|10;Bhawanipatna|25;Bheemunipatnam|1;Bhilai Nagar|6;Bhilwara|28;Bhimavaram|1;Bhiwandi|20;Bhiwani|11;Bhongir|31;Bhopal|19;Bhubaneswar|25;Bhuj|10;Bikaner|28;Bilaspur|6;Bobbili|1;Bodhan|31;Bokaro Steel City|14;Bombay|20;Bongaigaon City|3;Brahmapur|25;Buxar|4;Byasanagar|25;Calcutta|35;Chaibasa|14;Chalakudy|16;Chandausi|33;Chandigarh|5;Changanassery|16;Charkhi Dadri|11;Chatra|14;Chennai|30;Cherthala|16;Chhapra|4;Chikkamagaluru|15;Chilakaluripet|1;Chirala|1;Chirkunda|14;Chirmiri|6;Chittoor|1;Chittur-Thathamangalam|16;Churu|28;Coimbatore|30;Cuttack|25;Dalli-Rajhara|6;Daman|7;Darbhanga|4;Darjiling|35;Davanagere|15;Deesa|10;Dehradun|34;Dehri-on-Sone|4;Delhi|8;Deoghar|14;Dhamtari|6;Dhanbad|14;Dharmanagar|32;Dharmavaram|1;Dhenkanal|25;Dhoraji|10;Dhubri|3;Dhule|20;Dhuri|27;Dibrugarh|3;Dimapur|24;Diphu|3;Dispur|3;Diu|7;Dumka|14;Dumraon|4;Durg|6;Eluru|1;English Bazar|35;Erode|30;Etawah|33;Faridabad|11;Faridkot|27;Farooqnagar|31;Fatehabad|11;Fatehpur Sikri|33;Fazilka|27;Firozabad|33;Firozpur|27;Firozpur Cantt.|27;Forbesganj|4;Gadwal|31;Gandhinagar|10;Gangarampur|35;Gangtok|29;Ganjbasoda|19;Gaya|4;Ghaziabad|33;Giridih|14;Goalpara|3;Gobichettipalayam|30;Gobindgarh|27;Godhra|10;Gohana|11;Gokak|15;Gooty|1;Gopalganj|4;Greater Noida|33;Gudivada|1;Gudur|1;Gumia|14;Guntakal|1;Guntur|1;Gurdaspur|27;Gurgaon|11;Gurugram|11;Guruvayoor|16;Guwahati|3;Gwalior|19;Habra|35;Hajipur|4;Haldwani-cum-Kathgodam|34;Hansi|11;Hapur|33;Hardoi|33;Hardwar|34;Hazaribag|14;Hindupur|1;Hisar|11;Hoshiarpur|27;Hubli-Dharwad|15;Hugli-Chinsurah|35;Hyderabad|31;Ichalkaranji|20;Imphal|21;Indore|19;Itarsi|19;Jabalpur|19;Jagdalpur|6;Jaggaiahpet|1;Jagraon|27;Jagtial|31;Jaipur|28;Jalandhar|27;Jalandhar Cantt.|27;Jalpaiguri|35;Jamalpur|4;Jammalamadugu|1;Jammu|13;Jamnagar|10;Jamshedpur|14;Jamui|4;Jangaon|31;Jatani|25;Jehanabad|4;Jhansi|33;Jhargram|35;Jharsuguda|25;Jhumri Tilaiya|14;Jhunjhunu|28;Jind|11;Jodhpur|28;Jorhat|3;Kadapa|1;Kadi|10;Kadiri|1;Kagaznagar|31;Kailasahar|32;Kaithal|11;Kakinada|1;Kalimpong|35;Kalpi|33;Kalyan-Dombivali|20;Kamareddy|31;Kancheepuram|30;Kandukur|1;Kanhangad|16;Kannur|16;Kanpur|33;Kapadvanj|10;Kapurthala|27;Karaikal|26;Kargil|17;Karimganj|3;Karimnagar|31;Karjat|20;Karnal|11;Karur|30;Karwar|15;Kasaragod|16;Kashipur|34;Kathua|13;Katihar|4;Kavali|1;Kavaratti|18;Kayamkulam|16;Kendrapara|25;Kendujhar|25;Keshod|10;Khair|33;Khambhat|10;Khammam|31;Khanna|27;Kharagpur|35;Kharar|27;Khatu Shyam Ji|28;Khowai|32;Kishanganj|4;Kochi|16;Kodungallur|16;Kohima|24;Kolar|15;Kolkata|35;Kollam|16;Koratla|31;Korba|6;Kot Kapura|27;Kota|28;Kothagudem|31;Kottayam|16;Kovvur|1;Koyilandy|16;Kozhikode|16;Kullu|12;Kunnamkulam|16;Kurnool|1;Kyathampalle|31;Lachhmangarh|28;Ladnu|28;Ladwa|11;Lahar|19;Laharpur|33;Lakheri|28;Lakhimpur|33;Lakhisarai|4;Lakshmeshwar|15;Lal Gopalganj Nindaura|33;Lalganj|4;Lalganj|33;Lalgudi|30;Lalitpur|33;Lalsot|28;Lanka|3;Lar|33;Lathi|10;Latur|20;Leh|17;Lilong|21;Limbdi|10;Lingsugur|15;Loha|20;Lohardaga|14;Lonar|20;Lonavla|20;Longowal|27;Loni|33;Losal|28;Lucknow|33;Ludhiana|27;Lumding|3;Lunawada|10;Lunglei|23;Macherla|1;Machilipatnam|1;Madanapalle|1;Maddur|15;Madhepura|4;Madhubani|4;Madhugiri|15;Madhupur|14;Madikeri|15;Madras|30;Madurai|30;Magadi|15;Mahad|20;Mahalingapura|15;Maharajganj|4;Maharajpur|19;Mahasamund|6;Mahbubnagar|31;Mahe|26;Mahemdabad|10;Mahendragarh|11;Mahesana|10;Mahidpur|19;Mahnar Bazar|4;Mahuva|10;Maihar|19;Mainaguri|35;Makhdumpur|4;Makrana|28;Malaj Khand|19;Malappuram|16;Malavalli|15;Malda|35;Malegaon|20;Malerkotla|27;Malkangiri|25;Malkapur|20;Malout|27;Malpura|28;Malur|15;Manachanallur|30;Manali|12;Manasa|19;Manavadar|10;Manawar|19;Mancherial|31;Mandalgarh|28;Mandamarri|31;Mandapeta|1;Mandawa|28;Mandi|12;Mandi Dabwali|11;Mandideep|19;Mandla|19;Mandsaur|19;Mandvi|10;Mandya|15;Manendragarh|6;Maner|4;Mangaldoi|3;Mangaluru|15;Mangalvedhe|20;Manglaur|34;Mangrol|10;Mangrol|28;Mangrulpir|20;Manihari|4;Manjlegaon|20;Mankachar|3;Manmad|20;Mansa|27;Mansa|10;Manuguru|31;Manvi|15;Manwath|20;Mapusa|9;Margao|9;Margherita|3;Marhaura|4;Mariani|3;Marigaon|3;Markapur|1;Marmagao|9;Masaurhi|4;Mathabhanga|35;Mathura|33;Mattannur|16;Mauganj|19;Mavelikkara|16;Mavoor|16;Mayang Imphal|21;Medak|31;Medininagar (Daltonganj)|14;Medinipur|35;Meerut|33;Mehkar|20;Memari|35;Merta City|28;Mhaswad|20;Mhow Cantonment|19;Mhowgaon|19;Mihijam|14;Mira-Bhayandar|20;Mirganj|4;Miryalaguda|31;Mirzapur|33;Modasa|10;Modinagar|33;Moga|27;Mohali|27;Mokameh|4;Mokokchung|24;Monoharpur|35;Moradabad|33;Morena|19;Morinda|27;Morshi|20;Morvi|10;Motihari|4;Motipur|4;Mount Abu|28;Mudabidri|15;Mudalagi|15;Muddebihal|15;Mudhol|15;Mukerian|27;Mukhed|20;Muktsar|27;Mul|20;Mulbagal|15;Multai|19;Mumbai|20;Mundargi|15;Mundi|19;Mungeli|6;Munger|4;Murliganj|4;Murshidabad|35;Murtijapur|20;Murwara (Katni)|19;Musabani|14;Mussoorie|34;Muvattupuzha|16;Muzaffarpur|4;Mysore|15;Mysuru|15;Nabadwip|35;Nabarangapur|25;Nabha|27;Nadbai|28;Nadiad|10;Nagaon|3;Nagapattinam|30;Nagar|28;Nagari|1;Nagarkurnool|31;Nagaur|28;Nagda|19;Nagercoil|30;Nagina|33;Nagla|34;Nagpur|20;Nahan|12;Naharlagun|2;Naidupet|1;Naihati|35;Naila Janjgir|6;Nainital|34;Nainpur|19;Najibabad|33;Nakodar|27;Nakur|33;Nalbari|3;Namagiripettai|30;Namakkal|30;Nanded-Waghala|20;Nandgaon|20;Nandivaram-Guduvancheri|30;Nandura|20;Nandurbar|20;Nandyal|1;Nangal|27;Nanjangud|15;Nanjikottai|30;Nanpara|33;Narasapuram|1;Narasaraopet|1;Naraura|33;Narayanpet|31;Nargund|15;Narkatiaganj|4;Narkhed|20;Narnaul|11;Narsinghgarh|19;Narsipatnam|1;Narwana|11;Nashik|20;Nasirabad|28;Natham|30;Nathdwara|28;Naugachhia|4;Naugawan Sadat|33;Nautanwa|33;Navalgund|15;Navi Mumbai|20;Navsari|10;Nawabganj|33;Nawada|4;Nawanshahr|27;Nawapur|20;Nedumangad|16;Neem-Ka-Thana|28;Neemuch|19;Nehtaur|33;Nelamangala|15;Nellikuppam|30;Nellore|1;Nepanagar|19;New Delhi|8;Neyveli (TS)|30;Neyyattinkara|16;Nidadavole|1;Nilambur|16;Nilanga|20;Nimbahera|28;Nirmal|31;Niwai|33;Niwari|19;Nizamabad|31;Nohar|28;Noida|33;Nokha|28;Nokha|4;Nongstoin|22;Noorpur|33;North Lakhimpur|3;Nowgong|19;Nowrozabad (Khodargama)|19;Nuzvid|1;O' Valley|30;Obra|33;Oddanchatram|30;Ongole|1;Orai|33;Osmanabad|20;Ottappalam|16;Ozar|20;P.N.Patti|30;Pachora|20;Pachore|19;Pacode|30;Padmanabhapuram|30;Padra|10;Padrauna|33;Paithan|20;Pakaur|14;Palacole|1;Palai|16;Palakkad|16;Palampur|12;Palani|30;Palanpur|10;Palasa Kasibugga|1;Palghar|20;Pali|28;Pali|19;Palia Kalan|33;Palitana|10;Palladam|30;Pallapatti|30;Pallikonda|30;Palwal|11;Palwancha|31;Panagar|19;Panagudi|30;Panaji|9;Panamattom|16;Panchkula|11;Panchla|35;Pandharkaoda|20;Pandharpur|20;Pandhurna|19;Pandua|35;Panipat|11;Panna|19;Panniyannur|16;Panruti|30;Panvel|20;Pappinisseri|16;Paradip|25;Paramakudi|30;Parangipettai|30;Parasi|33;Paravoor|16;Parbhani|20;Pardi|10;Parlakhemundi|25;Parli|20;Partur|20;Parvathipuram|1;Pasan|19;Paschim Punropara|35;Pasighat|2;Patan|10;Pathanamthitta|16;Pathankot|27;Pathardi|20;Pathri|20;Patiala|27;Patna|4;Patratu|14;Pattamundai|25;Patti|27;Pattran|27;Pattukkottai|30;Patur|20;Pauni|20;Pauri|34;Pavagada|15;Pedana|1;Peddapuram|1;Pehowa|11;Pen|20;Perambalur|30;Peravurani|30;Peringathur|16;Perinthalmanna|16;Periyakulam|30;Periyasemur|30;Pernampattu|30;Perumbavoor|16;Petlad|10;Phagwara|27;Phalodi|28;Phaltan|20;Phillaur|27;Phulabani|25;Phulera|28;Phulpur|33;Phusro|14;Pihani|33;Pilani|28;Pilibanga|28;Pilibhit|33;Pilkhuwa|33;Pindwara|28;Pinjore|11;Pipar City|28;Pipariya|19;Piriyapatna|15;Piro|4;Pithampur|19;Pithapuram|1;Pithoragarh|34;Pollachi|30;Polur|30;Pondicherry|26;Ponnani|16;Ponneri|30;Ponnur|1;Porbandar|10;Porsa|19;Port Blair|0;Powayan|33;Prantij|28;Pratapgarh|28;Pratapgarh|32;Prayagraj|33;Prithvipur|19;Proddatur|1;Pudukkottai|30;Pudupattinam|30;Pukhrayan|33;Pulgaon|20;Puliyankudi|30;Punalur|16;Punch|13;Pune|20;Punganur|1;Punjaipugalur|30;Puranpur|33;Puri|25;Purna|20;Purnia|4;Purquazi|33;Purulia|35;Purwa|33;Pusad|20;Puthuppally|16;Puttur|15;Puttur|1;Qadian|27;Raayachuru|15;Rabkavi Banhatti|15;Radhanpur|10;Rae Bareli|33;Rafiganj|4;Raghogarh-Vijaypur|19;Raghunathganj|35;Raghunathpur|35;Rahatgarh|19;Rahuri|20;Raiganj|35;Raigarh|6;Raikot|27;Raipur|6;Rairangpur|25;Raisen|19;Raisinghnagar|28;Rajagangapur|25;Rajahmundry|1;Rajakhera|28;Rajaldesar|28;Rajam|1;Rajampet|1;Rajapalayam|30;Rajauri|13;Rajgarh|19;Rajgarh (Alwar)|28;Rajgarh (Churu)|28;Rajgir|4;Rajkot|10;Rajnandgaon|6;Rajpipla|10;Rajpura|27;Rajsamand|28;Rajula|10;Rajura|20;Ramachandrapuram|1;Ramagundam|31;Ramanagaram|15;Ramanathapuram|30;Ramdurg|15;Rameshwaram|30;Ramganj Mandi|28;Ramgarh|14;Ramnagar|34;Ramnagar|4;Ramngarh|28;Rampur|33;Rampur Maniharan|33;Rampura Phul|27;Rampurhat|35;Ramtek|20;Ranaghat|35;Ranavav|10;Ranchi|14;Ranebennuru|15;Rangia|3;Rania|11;Ranibennur|15;Ranipet|30;Rapar|10;Rasipuram|30;Rasra|33;Ratangarh|28;Rath|33;Ratia|11;Ratlam|19;Ratnagiri|20;Rau|19;Raurkela|25;Raver|20;Rawatbhata|28;Rawatsar|28;Raxaul Bazar|4;Rayachoti|1;Rayadurg|1;Rayagada|25;Reengus|28;Rehli|19;Renigunta|1;Renukoot|33;Reoti|33;Repalle|1;Revelganj|4;Rewa|19;Rewari|11;Ringas|28;Rishikesh|34;Risod|20;Robertsganj|33;Robertson Pet|15;Rohtak|11;Ron|15;Roorkee|34;Rosera|4;Rudauli|33;Rudrapur|34;Rudrapur|33;Rupnagar|27;Sabalgarh|19;Sadabad|33;Sadalagi|15;Sadasivpet|31;Sadri|28;Sadulpur|28;Sadulshahar|28;Safidon|11;Safipur|33;Sagar|19;Sagara|15;Sagwara|28;Saharanpur|33;Saharsa|4;Sahaspur|33;Sahaswan|33;Sahawar|33;Sahibganj|14;Sahjanwa|33;Saidpur|33;Saiha|23;Sailu|20;Sainthia|35;Sakaleshapura|15;Sakti|6;Salaya|10;Salem|30;Salur|1;Samalkha|11;Samalkot|1;Samana|27;Samastipur|4;Sambalpur|25;Sambhal|33;Sambhar|28;Samdhan|33;Samthar|33;Sanand|10;Sanawad|19;Sanchore|28;Sandi|33;Sandila|33;Sanduru|15;Sangamner|20;Sangareddy|31;Sangaria|28;Sangli|20;Sangole|20;Sangrur|27;Sankarankovil|30;Sankari|30;Sankeshwara|15;Santipur|35;Sarangpur|19;Sardarshahar|28;Sardhana|33;Sarni|19;Sarsod|11;Sasaram|4;Sasvad|20;Satana|20;Satara|20;Sathyamangalam|30;Satna|19;Sattenapalle|1;Sattur|30;Saunda|14;Saundatti-Yellamma|15;Sausar|19;Savanur|15;Savarkundla|10;Savner|20;Sawai Madhopur|28;Sawantwadi|20;Sedam|15;Sehore|19;Sendhwa|19;Seohara|33;Seoni|19;Seoni-Malwa|19;Shahabad|15;Shahabad, Hardoi|33;Shahabad, Rampur|33;Shahade|20;Shahbad|11;Shahdol|19;Shahganj|33;Shahjahanpur|33;Shahpur|15;Shahpura|28;Shajapur|19;Shamgarh|19;Shamli|33;Shamsabad, Agra|33;Shamsabad, Farrukhabad|33;Shegaon|20;Sheikhpura|4;Shendurjana|20;Shenkottai|30;Sheoganj|28;Sheohar|4;Sheopur|19;Sherghati|4;Sherkot|33;Shiggaon|15;Shikaripur|15;Shikarpur, Bulandshahr|33;Shikohabad|33;Shillong|22;Shimla|12;Shirdi|20;Shirpur-Warwade|20;Shirur|20;Shishgarh|33;Shivamogga|15;Shivpuri|19;Sholavandan|30;Sholingur|30;Shoranur|16;Shrigonda|20;Shrirampur|20;Shrirangapattana|15;Shujalpur|19;Siana|33;Sibsagar|3;Siddipet|31;Sidhi|19;Sidhpur|10;Sidlaghatta|15;Sihor|10;Sihora|19;Sikanderpur|33;Sikandra Rao|33;Sikandrabad|33;Sikar|28;Silao|4;Silapathar|3;Silchar|3;Siliguri|35;Sillod|20;Silvassa|7;Simdega|14;Sindagi|15;Sindhagi|15;Sindhnur|15;Singrauli|19;Sinnar|20;Sira|15;Sircilla|31;Sirhind Fatehgarh Sahib|27;Sirkali|30;Sirohi|28;Sironj|19;Sirsa|11;Sirsaganj|33;Sirsi|15;Sirsi|33;Siruguppa|15;Sitamarhi|4;Sitapur|33;Sitarganj|34;Sivaganga|30;Sivagiri|30;Sivakasi|30;Siwan|4;Sohagpur|19;Sohna|11;Sojat|28;Solan|12;Solapur|20;Sonamukhi|35;Sonepur|4;Songadh|10;Sonipat|11;Sopore|13;Soro|25;Soron|33;Soyagaon|20;Sri Madhopur|28;Srikakulam|1;Srikalahasti|1;Srinagar|13;Srinagar|34;Srinivaspur|15;Srirampore|35;Srisailam Project (Right Flank Colony) Township|1;Srivilliputhur|30;Suar|33;Sugauli|4;Sujangarh|28;Sujanpur|27;Sullurpeta|1;Sultanganj|4;Sultanpur|33;Sumerpur|28;Sumerpur|33;Sunabeda|25;Sunam|27;Sundargarh|25;Sundarnagar|12;Supaul|4;Surandai|30;Surapura|15;Surat|10;Suratgarh|28;Suri|35;Suriyampalayam|30;Suryapet|31;Tadepalligudem|1;Tadpatri|1;Takhatgarh|28;Taki|35;Talaja|10;Talcher|25;Talegaon Dabhade|20;Talikota|15;Taliparamba|16;Talode|20;Talwara|27;Tamluk|35;Tanda|33;Tandur|31;Tanuku|1;Tarakeswar|35;Tarana|19;Taranagar|28;Taraori|11;Tarbha|25;Tarikere|15;Tarn Taran|27;Tasgaon|20;Tehri|34;Tekkalakote|15;Tenali|1;Tenkasi|30;Tenu dam-cum-Kathhara|14;Terdal|15;Tezpur|3;Thakurdwara|33;Thammampatti|30;Thana Bhawan|33;Thane|20;Thanesar|11;Thangadh|10;Thanjavur|30;Tharad|10;Tharamangalam|30;Tharangambadi|30;Theni Allinagaram|30;Thirumangalam|30;Thirupuvanam|30;Thiruthuraipoondi|30;Thiruvalla|16;Thiruvallur|30;Thiruvananthapuram|16;Thiruvarur|30;Thodupuzha|16;Thoubal|21;Thrissur|16;Thuraiyur|30;Tikamgarh|19;Tilda Newra|6;Tilhar|33;Tindivanam|30;Tinsukia|3;Tiptur|15;Tirora|20;Tiruchendur|30;Tiruchengode|30;Tiruchirappalli|30;Tirukalukundram|30;Tirukkoyilur|30;Tirunelveli|30;Tirupathur|30;Tirupati|1;Tiruppur|30;Tirur|16;Tiruttani|30;Tiruvannamalai|30;Tiruvethipuram|30;Tiruvuru|1;Tirwaganj|33;Titlagarh|25;Tittakudi|30;Todabhim|28;Todaraisingh|28;Tohana|11;Tonk|28;Tuensang|24;Tuljapur|20;Tulsipur|33;Tumkur|15;Tumsar|20;Tundla|33;Tuni|1;Tura|22;Uchgaon|20;Udaipur|28;Udaipur|32;Udaipurwati|28;Udgir|20;Udhagamandalam|30;Udhampur|13;Udumalaipettai|30;Udupi|15;Ujhani|33;Ujjain|19;Umarga|20;Umaria|19;Umarkhed|20;Umbergaon|10;Umred|20;Umreth|10;Una|10;Una|12;Unjha|10;Unnamalaikadai|30;Unnao|33;Upleta|10;Uran|20;Uran Islampur|20;Uravakonda|1;Urmar Tanda|27;Usilampatti|30;Uthamapalayam|30;Uthiramerur|30;Utraula|33;Vadakkuvalliyur|30;Vadalur|30;Vadgaon Kasba|20;Vadipatti|30;Vadnagar|10;Vadodara|10;Vaijapur|20;Vaikom|16;Valparai|30;Valsad|10;Vandavasi|30;Vaniyambadi|30;Vapi|10;Varanasi|33;Varkala|16;Vasai-Virar|20;Vatakara|16;Vedaranyam|30;Vellakoil|30;Vellore|30;Venkatagiri|1;Veraval|10;Vidisha|19;Vijainagar, Ajmer|28;Vijapur|10;Vijayapura|15;Vijayawada|1;Vijaypur|19;Vikarabad|31;Vikramasingapuram|30;Viluppuram|30;Vinukonda|1;Viramgam|10;Virudhachalam|30;Virudhunagar|30;Visakhapatnam|1;Visnagar|10;Viswanatham|30;Vita|20;Vizianagaram|1;Vrindavan|33;Vyara|10;Wadgaon Road|20;Wadhwan|10;Wadi|15;Wai|20;Wanaparthy|31;Wani|20;Wankaner|10;Wara Seoni|19;Warangal|31;Wardha|20;Warhapur|33;Warisaliganj|4;Warora|20;Warud|20;Washim|20;Wokha|24;Yadgir|15;Yamunanagar|11;Yanam|26;Yavatmal|20;Yawal|20;Yellandu|31;Yemmiganur|1;Yerraguntla|1;Yevla|20;Zaidpur|33;Zamania|33;Zira|27;Zirakpur|27;Zunheboto|24";
+  (function () {
+    var cities = CITY_DATA.split(';').map(function (s) { var p = s.split('|'); return { n: p[0], s: STATES[+p[1]], k: p[0].toLowerCase() }; });
+    var sel = $('state'), inp = $('city'), list = $('cityList'), shown = [], on = -1;
+    STATES.concat(['Outside India']).forEach(function (s) { var o = document.createElement('option'); o.textContent = s; sel.appendChild(o); });
+    function close() { list.classList.add('hidden'); on = -1; }
+    function pick(c) { inp.value = c.n; sel.value = c.s; close(); }
+    function render() {
+      var q = inp.value.trim().toLowerCase();
+      if (q.length < 2) { close(); return; }
+      var a = [], b = [];
+      cities.forEach(function (c) { var i = c.k.indexOf(q); if (i === 0) a.push(c); else if (i > 0) b.push(c); });
+      shown = a.concat(b).slice(0, 8);
+      if (!shown.length) { close(); return; }
+      list.innerHTML = shown.map(function (c, i) { return '<div class="ac-item" role="option" data-i="' + i + '">' + esc(c.n) + '<small>' + esc(c.s) + '</small></div>'; }).join('');
+      list.classList.remove('hidden'); on = -1;
+    }
+    inp.addEventListener('input', render);
+    inp.addEventListener('focus', render);
+    inp.addEventListener('keydown', function (e) {
+      if (list.classList.contains('hidden')) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        on = on < 0 ? (e.key === 'ArrowDown' ? 0 : shown.length - 1) : (on + (e.key === 'ArrowDown' ? 1 : shown.length - 1)) % shown.length;
+        [].forEach.call(list.children, function (el, i) { el.classList.toggle('on', i === on); });
+      } else if (e.key === 'Enter' && on >= 0) { e.preventDefault(); pick(shown[on]); }
+      else if (e.key === 'Escape') close();
+    });
+    list.addEventListener('mousedown', function (e) {
+      var t = e.target.closest('.ac-item');
+      if (t) { e.preventDefault(); pick(shown[+t.getAttribute('data-i')]); }
+    });
+    inp.addEventListener('blur', function () {
+      setTimeout(close, 150);
+      var q = inp.value.trim().toLowerCase(), m = cities.filter(function (c) { return c.k === q; });
+      if (m.length) { inp.value = m[0].n; if (m.length === 1 && !sel.value) sel.value = m[0].s; }
+    });
+  })();
+
+  function call(fn, arg) {
+    return new Promise(function (res, rej) {
+      if (!live) { setTimeout(function () { fn === 'getConfig' ? res(PREVIEW) : res({ ok:true, regId:'KDY-0001 (preview)', status: (arg.utr || arg.payShot) ? 'Paid, to verify' : 'Intent', payUrl: !(arg.utr || arg.payShot) ? '#pay' : '', emailed: !!arg.email }); }, 500); return; }
+      api(fn, arg, fn !== 'submitRegistration').then(res, rej);   // never auto-resend a submission
+    });
+  }
+
+  api('getEventImages', null, true).then(function (im) {
+    if (im && im.banner) { $('banner').src = im.banner; $('bannerBox').classList.remove('hidden'); }
+    if (im && im.flyer) { $('flyer').src = im.flyer; $('flyerBox').classList.remove('hidden'); }
+  }, function () { });
+
+  call('getConfig').then(function (c) {
+    cfg = c;
+    $('loading').classList.add('hidden');
+    if (c.helplines) $('help').textContent = c.helplines;
+    if (!c.open) { $('closed').classList.remove('hidden'); return; }
+    $('reg').classList.remove('hidden');
+    $('upiId').textContent = c.upiId; $('payee').textContent = c.payee;
+    if (c.accommodationContact) $('roomContact').innerHTML = 'Room booking queries · कमरे से जुड़े प्रश्न: <b>' + esc(c.accommodationContact) + '</b>';
+    if (c.payShotContact) $('shotBox').innerHTML = '<b>After paying, upload the payment screenshot below, or send it on WhatsApp to ' + esc(c.payShotContact) + '.</b><br><span class="hi"><b>भुगतान के बाद स्क्रीनशॉट नीचे अपलोड करें, या व्हाट्सएप पर ' + esc(c.payShotContact) + ' को भेजें।</b></span>';
+    else $('shotBox').classList.add('hidden');
+    // Jai, 16 Dec: grouped by property (Jangid Bhavan, Khatu Bagh, Sanvariya); every property shows bed and mattress prices per person for 4 days.
+    PROP_ORDER.forEach(function (p) {
+      var o = PROPS[p] ? c.options.filter(function (x) { return x.type === 'Sharing' && x.code.split('-')[0] === p; }) : [];
+      if (o.length) {
+        var prices = o.map(function (x) { return x.price; });
+        var rate = o.map(function (x) { return x.label + ': Rs ' + money(x.price) + ' per person for 4 days'; }).join(' · ');
+        var rateHi = o.map(function (x) { return x.labelHi + ': Rs ' + money(x.price) + ' प्रति व्यक्ति, 4 दिन'; }).join(' · ');
+        stays.push({ code: 'SHARE-' + p, type: 'Sharing', prop: p, label: PROPS[p][0] + ': shared room', labelHi: PROPS[p][1] + ': साझा कमरा',
+          rate: rate, rateHi: rateHi,
+          note: PROPS[p][2] + '. Single people share with others (men and women in separate rooms). A group gets a room together.',
+          price: 'Rs ' + money(Math.min.apply(null, prices)) + (prices.length > 1 ? ' to ' + money(Math.max.apply(null, prices)) : '') + ' per person, 4 days' });
+      }
+      c.options.forEach(function (o) {
+        if (o.type === 'Sharing' || o.type === 'None' || o.code.split('-')[0] !== p) return;
+        stays.push({ code: o.code, type: o.type, label: o.label, labelHi: o.labelHi, note: o.note, cap: o.cap || 0, amount: o.price || 0,
+          price: o.price ? 'Rs ' + money(o.price) + ' per room, 4 days' : 'On call' });
+      });
+    });
+    c.options.forEach(function (o) {   // any other property added later in Options
+      if (o.type === 'Sharing' || o.type === 'None' || PROP_ORDER.indexOf(o.code.split('-')[0]) >= 0) return;
+      stays.push({ code: o.code, type: o.type, label: o.label, labelHi: o.labelHi, note: o.note, cap: o.cap || 0, amount: o.price || 0,
+        price: o.price ? 'Rs ' + money(o.price) + ' per room, 4 days' : 'On call' });
+    });
+    $('stays').innerHTML = stays.map(function (s) {
+      return '<label class="opt" data-cap="' + (s.cap || 0) + '"><input type="radio" name="stay" value="' + esc(s.code) + '">' +
+        '<span><b>' + esc(s.label) + '</b><br><span class="hi">' + esc(s.labelHi) + '</span>' +
+        (s.rate ? '<br><span class="rate">' + esc(s.rate) + '<br><span class="hi">' + esc(s.rateHi) + '</span></span>' : '') +
+        (s.note ? '<br><span class="help">' + esc(s.note) + '</span>' : '') +
+        (s.cap ? '<br><span class="capnote">' + capNote(s) + '</span>' : '') + '</span><span class="price">' + esc(s.price) + '</span></label>';
+    }).join('');
+    document.querySelectorAll('input[name=stay]').forEach(function (r) { r.addEventListener('change', onStay); });
+    adults = Number(val('adults')) || 0; fitStays(); gate();
+  }).catch(function (e) { $('loading').textContent = 'Could not load the form. Please refresh. (' + (e.message || e) + ')'; });
+
+  // Jai, 13 Dec: adults and children are counted separately; at most one child (up to 6) per adult.
+  function onCounts() {
+    adults = Number(val('adults')) || 0;
+    var k = $('kids'), old = Number(k.value) || 0;
+    k.innerHTML = Array.from({ length: adults + 1 }, function (_, i) { return '<option>' + i + '</option>'; }).join('');
+    kids = Math.min(old, adults); k.value = String(kids);
+    // Jai, 13 Dec: a Sanvariya room can be chosen only when the adults equal its beds (children up to the same number);
+    // other rooms stay visible but greyed out and cannot be selected.
+    fitStays();
+    setCount(adults ? adults + kids : 0);
+  }
+  // Jai, 16 Dec: Sanvariya shows only the number of people; whole rooms take up to their limit.
+  function capNote(s) {
+    if (s.type === 'Whole room') return 'For up to ' + s.cap + ' people aged 7 and above · 7 वर्ष और उससे ऊपर के ' + s.cap + ' लोगों तक';
+    return 'For ' + s.cap + ' people · ' + s.cap + ' लोगों के लिए';
+  }
+  function fitStays() {
+    var labels = document.querySelectorAll('#stays .opt');
+    stays.forEach(function (s, i) {
+      var l = labels[i]; if (!l) return;
+      var cap = Number(s.cap) || 0, fits = !cap || (s.type === 'Whole room' ? adults <= cap : adults === cap), inp = l.querySelector('input');
+      l.classList.toggle('off', !fits);
+      inp.disabled = !fits;
+      if (!fits && inp.checked) { inp.checked = false; stay = null; }
+    });
+  }
+  // Jai, 13 Dec: sections open one after another; each opens once the one before it is filled.
+  var opened = 1;
+  function sec1ok() {
+    return !!(val('contactName') && digits(val('phone')).length === 10 && val('city') && val('state') && val('emName') && val('emRel') &&
+      digits(val('emPhone')).length === 10 && (!val('email') || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('email'))));
+  }
+  function sec2ok() { return !!(adults && stay && val('arrival') && val('departure') && val('travel') && !(stay.type === 'Family' && count < 2)); }
+  function sec3ok() {
+    if (!count) return false;
+    var ms = readMembers();
+    for (var i = 0; i < ms.length; i++) if (memberError(ms[i], i)) return false;
+    return !phoneMismatch();
+  }
+  function lock(id, on) { var el = $(id); if (!el) return; el.classList.toggle('locked', on); if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert'); }
+  function gate() {
+    if (!cfg) return;
+    var n = 1;
+    if (sec1ok()) { n = 2; if (sec2ok()) { n = 3; if (sec3ok()) n = 4; } }
+    opened = Math.max(opened, n);
+    lock('s2', opened < 2); lock('peopleSection', opened < 3); lock('paySection', opened < 4); lock('sDecl', opened < 4);
+  }
+  ['input', 'change', 'click'].forEach(function (ev) { $('reg').addEventListener(ev, function () { setTimeout(gate, 0); }); });
+  $('adults').addEventListener('change', onCounts);
+  $('kids').addEventListener('change', onCounts);
+  $('contactName').addEventListener('input', function () {
+    var n = $('name0');
+    if (n && (!n.value || n.dataset.auto === '1')) { n.value = this.value; n.dataset.auto = '1'; markTabs(false); }
+  });
+  // Digits only, with a live count: phones 10, UTR 12.
+  function digitBox(el, len, countEl) {
+    el.addEventListener('input', function () {
+      var d = this.value.replace(/\D/g, '');
+      if (len === 10 && d.length > 10) d = d.replace(/^(91|0)/, '');
+      this.value = d.slice(0, len);
+      if (countEl) countEl.textContent = this.value && this.value.length !== len ? this.value.length + ' of ' + len + ' digits · ' + len + ' अंक चाहिए' : '';
+    });
+  }
+  digitBox($('phone'), 10, $('phoneCount'));
+  digitBox($('emPhone'), 10, $('emPhoneCount'));
+  digitBox($('utr'), 12, $('utrCount'));
+  $('phone').addEventListener('input', function () {
+    var p = $('phone0');
+    if (p && (!p.value || p.dataset.auto === '1')) { p.value = this.value; p.dataset.auto = '1'; markTabs(false); }
+  });
+  function popup(msg, then) {
+    $('modalMsg').innerHTML = msg; $('modal').classList.remove('hidden'); $('modalOk').focus();
+    $('modalOk').onclick = function () { $('modal').classList.add('hidden'); if (then) then(); };
+  }
+  var SAME_MSG = 'Person 1’s phone number must be the same as the WhatsApp number in section 1 (<b>' + '{n}' + '</b>). Please keep them the same.<br><span class="hi">पहले व्यक्ति का फ़ोन नंबर वही होना चाहिए जो सेक्शन 1 में व्हाट्सएप नंबर भरा है।</span>';
+  function phoneMismatch() { return count && val('phone0') && val('phone') && val('phone0') !== val('phone'); }
+
+  function setCount(n) {
+    // Keep what was typed for people who stay in the list.
+    var keep = readMembers();
+    count = n;
+    $('peopleSection').classList.toggle('hidden', !n);
+    $('tabs').innerHTML = '';
+    var html = '';
+    for (var i = 0; i < n; i++) html += memberHtml(i);
+    $('members').innerHTML = html;
+    $('tabs').innerHTML = Array.from({ length: n }, function (_, i) {
+      return '<button type="button" class="tab" role="tab" id="tab' + i + '" aria-controls="m' + i + '">' + tabName(i) + '</button>';
+    }).join('');
+    files.length = n;
+    keep.slice(0, n).forEach(function (m, i) {
+      ['name', 'age', 'gender', 'relation', 'phone', 'idType'].forEach(function (k) { var el = $(k + i); if (el && m[k]) el.value = m[k]; });
+      if (files[i]) $('fileOk' + i).textContent = 'Attached: ' + files[i].name;
+    });
+    if (n && !$('name0').value && val('contactName')) { $('name0').value = val('contactName'); $('name0').dataset.auto = '1'; }
+    if (n && !$('phone0').value && val('phone')) { $('phone0').value = val('phone'); $('phone0').dataset.auto = '1'; }
+    keep.slice(0, n).forEach(function (m, i) { if ($('kidBed' + i) && m.kidBed) $('kidBed' + i).value = m.kidBed; });
+    for (var j = 0; j < n; j++) wireMember(j);
+    fillKidPhones();
+    showTab(Math.min(active, Math.max(n - 1, 0)));
+    refreshStay();
+    keep.slice(0, n).forEach(function (m, i) { if (m.option) $('option' + i).value = m.option; });
+    updateAmount();
+    markTabs(false);
+  }
+
+  function isKidTab(i) { return i >= adults; }
+  // Jai, 13 Dec: a child's phone starts as person 1's number; it can be changed.
+  function fillKidPhones() {
+    var p = val('phone0') || val('phone');
+    for (var i = adults; i < count; i++) { var el = $('phone' + i); if (el && (!el.value || el.dataset.auto === '1')) { el.value = p; el.dataset.auto = '1'; } }
+  }
+  function wantsBed(i) { return !(isKidTab(i) || isChild(i)) || val('kidBed' + i) === 'Yes'; }
+  function tabName(i) { return i === 0 ? 'Person 1 (you)' : isKidTab(i) ? 'Child ' + (i - adults + 1) : 'Person ' + (i + 1); }
+  function memberHtml(i) {
+    var rel = i === 0 ? '' : '<label class="f req" for="relation' + i + '">Relation to person 1 <span class="hi">पहले व्यक्ति से संबंध</span></label>' +
+      '<select id="relation' + i + '"><option value="">Select</option>' + RELS.map(function (r) { return '<option>' + r + '</option>'; }).join('') + '</select>';
+    var kid = isKidTab(i), opt = kid ? ' <span class="help">(optional for children · बच्चों के लिए वैकल्पिक)</span>' : '';
+    return '<div class="member" id="m' + i + '" role="tabpanel" aria-labelledby="tab' + i + '">' +
+      '<label class="f req" for="name' + i + '">Full name <span class="hi">पूरा नाम</span></label><input id="name' + i + '" type="text"' + (i === 0 ? ' autocomplete="name"' : '') + '>' +
+      '<div class="row"><div><label class="f req" for="age' + i + '">Age <span class="hi">आयु</span></label><input id="age' + i + '" type="number" min="1" max="' + (isKidTab(i) ? (cfg.childAge || 6) : 110) + '"></div>' +
+      '<div><label class="f req" for="gender' + i + '">Gender <span class="hi">लिंग</span></label><select id="gender' + i + '"><option value="">Select</option><option>Male / पुरुष</option><option>Female / महिला</option></select></div></div>' +
+      '<div class="ageerr" id="ageErr' + i + '" role="alert"></div>' +
+      '<div class="ok" id="childNote' + i + '"></div>' +
+      '<label class="f req" for="phone' + i + '">Phone number <span class="hi">फ़ोन नंबर</span></label><input id="phone' + i + '" type="tel" inputmode="numeric" maxlength="10" placeholder="10 digits">' +
+      '<div class="help">' + (i === 0 ? 'Same as the WhatsApp number above. <span class="hi">ऊपर वाला व्हाट्सएप नंबर।</span>' : 'For a child, a parent’s number is fine. <span class="hi">बच्चे के लिए माता-पिता का नंबर।</span>') + '</div><div class="count" id="phoneCount' + i + '"></div>' +
+      rel +
+      (kid ? '<div class="kidbed hidden"><label class="f req" for="kidBed' + i + '">Does this child need their own cot or mattress? <span class="hi">क्या बच्चे को अलग पलंग या गद्दा चाहिए?</span></label>' +
+        '<select id="kidBed' + i + '"><option value="No">No, stays with parents (free) · नहीं, माता-पिता के साथ (निःशुल्क)</option><option value="Yes">Yes, own cot or mattress (charged) · हाँ, अलग पलंग/गद्दा (शुल्क लगेगा)</option></select></div>' : '') +
+      '<div class="sleep"><label class="f req" for="option' + i + '">Cot or mattress <span class="hi">पलंग या गद्दा</span></label><select id="option' + i + '"></select></div>' +
+      '<div class="row"><div><label class="f' + (kid ? '' : ' req') + '" for="idType' + i + '">ID type <span class="hi">पहचान पत्र</span>' + opt + '</label><select id="idType' + i + '"><option value="">Select</option>' +
+      ID_TYPES.map(function (t) { return '<option>' + esc(t) + '</option>'; }).join('') + '</select></div>' +
+      '<div><label class="f' + (kid ? '' : ' req') + '" for="file' + i + '">Photo of the ID <span class="hi">पहचान पत्र की फोटो</span>' + opt + '</label>' +
+      '<div class="camrow"><button type="button" class="btn-cam" id="cam' + i + '">📷 Take photo of the ID now · अभी फोटो लें</button></div>' +
+      '<input id="camIn' + i + '" type="file" accept="image/*" capture="environment" class="hidden">' +
+      '<div class="help">Or choose a photo or PDF already on your phone: · या फ़ोन में पहले से रखी फोटो/PDF चुनें:</div>' +
+      '<input id="file' + i + '" type="file" accept="image/*,application/pdf"><div class="ok" id="fileOk' + i + '"></div></div></div>' +
+      '<div style="margin-top:14px;text-align:right"><button type="button" class="btn-next next" data-i="' + i + '">Next person →</button></div>' +
+      '</div>';
+  }
+
+  function wireMember(i) {
+    $('tab' + i).addEventListener('click', function () { showTab(i); });
+    if (i === 0) $('name0').addEventListener('input', function () { this.dataset.auto = ''; });
+    digitBox($('phone' + i), 10, $('phoneCount' + i));
+    if (i === 0) {
+      $('phone0').addEventListener('input', function () { this.dataset.auto = ''; });
+      $('phone0').addEventListener('change', function () { if (phoneMismatch()) popup(SAME_MSG.replace('{n}', esc(val('phone')))); });
+    }
+    $('age' + i).addEventListener('input', function () { refreshStay(); checkAge(i); });
+    $('option' + i).addEventListener('change', updateAmount);
+    if ($('kidBed' + i)) $('kidBed' + i).addEventListener('change', refreshStay);
+    if (isKidTab(i)) $('phone' + i).addEventListener('input', function () { this.dataset.auto = ''; });
+    if (i === 0) $('phone0').addEventListener('input', fillKidPhones);
+    $('file' + i).addEventListener('change', function () { readFile(i, this.files[0]); });
+    // Jai, 16 Dec: take the ID photo straight from the phone camera (opens the camera on phones; a file picker on computers).
+    $('cam' + i).addEventListener('click', function () { $('camIn' + i).click(); });
+    $('camIn' + i).addEventListener('change', function () { if (this.files[0]) { $('file' + i).value = ''; readFile(i, this.files[0]); } this.value = ''; });
+    var nx = document.querySelector('#m' + i + ' .next');
+    if (nx) { if (i >= count - 1) nx.parentNode.classList.add('hidden'); else nx.addEventListener('click', function () { var ae = checkAge(i); if (ae) { popup(ae); return; } showTab(i + 1); $('tabs').scrollIntoView({ block: 'nearest' }); }); }
+    ['name', 'age', 'gender', 'relation', 'phone', 'idType'].forEach(function (k) { var el = $(k + i); if (el) el.addEventListener('change', function () { markTabs(false); }); });
+  }
+
+  function showTab(i) {
+    active = i;
+    for (var j = 0; j < count; j++) {
+      $('m' + j).classList.toggle('hidden', j !== i);
+      $('tab' + j).setAttribute('aria-selected', j === i ? 'true' : 'false');
+    }
+  }
+
+  function readMembers() {
+    var out = [];
+    for (var i = 0; i < count; i++) {
+      out.push({ name: val('name' + i), age: val('age' + i), gender: val('gender' + i), relation: val('relation' + i), phone: val('phone' + i),
+        option: val('option' + i), kidBed: val('kidBed' + i), idType: val('idType' + i), file: files[i] ? { name: files[i].name, type: files[i].type, data: files[i].data } : null, thumb: (files[i] && files[i].thumb) || '' });
+    }
+    return out;
+  }
+  function val(id) { var el = $(id); return el ? String(el.value || '').trim() : ''; }
+
+  function onStay(e) {
+    stay = stays.filter(function (s) { return s.code === e.target.value; })[0];
+    refreshStay();
+  }
+
+  function refreshStay() {
+    var sharing = stay && stay.type === 'Sharing';
+    $('paySection').classList.toggle('hidden', !priced());
+    var note = '';
+    if (stay && stay.amount) note = 'One price for the whole room for all 4 days: Rs ' + money(stay.amount) + '. Children up to ' + (cfg.childAge || 6) + ' stay free with their parents. पूरे कमरे का एक ही शुल्क।';
+    else if (stay && (stay.type === 'Whole room' || stay.type === 'Family')) note = 'Fill the details and photo IDs for everyone and submit. ' + (cfg.accommodationContact || 'Our accommodation team') + ' will call you to confirm the room and the amount. Please do not pay now.';
+    if (stay && stay.type === 'Family' && count === 1) note = 'Family rooms are for families of 2 or more. Please choose the number of people above.';
+    $('stayNote').textContent = note; $('stayNote').classList.toggle('hidden', !note);
+    var opts = sharing ? cfg.options.filter(function (o) { return o.type === 'Sharing' && o.code.split('-')[0] === stay.prop; }) : [];
+    for (var i = 0; i < count; i++) {
+      var sel = $('option' + i), old = sel.value;
+      sel.innerHTML = '<option value="">Select</option>' + opts.map(function (o) { return '<option value="' + esc(o.code) + '">' + esc(o.label) + ' · Rs ' + money(o.price) + '</option>'; }).join('');
+      if (opts.some(function (o) { return o.code === old; })) sel.value = old;
+      var kid = isKidTab(i) || isChild(i), kb = $('kidBed' + i), bed = sharing && wantsBed(i);
+      if (kb) kb.parentNode.classList.toggle('hidden', !sharing);
+      sel.parentNode.classList.toggle('hidden', !bed);
+      $('childNote' + i).textContent = kid && !bed && !ageMsg(i) ? 'Child up to ' + cfg.childAge + ' years: stays with the family, no separate cot, no charge. · 6 वर्ष तक: परिवार के साथ, निःशुल्क।' :
+        kid ? 'Own cot or mattress for this child: charged at the same price. · बच्चे के अलग पलंग/गद्दे का शुल्क वही है।' : '';
+    }
+    updateAmount();
+  }
+
+  function priced() { return !!stay && (stay.type === 'Sharing' || stay.amount > 0); }
+  // Jai, 14 Dec: a child tab takes ages up to 6 only; anyone 7+ goes in the first count (and the other way round).
+  function ageMsg(i) {
+    var a = Number(val('age' + i)), c = (cfg && cfg.childAge) || 6;
+    if (!(a > 0)) return '';
+    if (isKidTab(i) && a > c) return tabName(i) + ': children here must be ' + c + ' years or younger. A child aged ' + (c + 1) + ' or above counts under "People aged ' + (c + 1) + ' and above" in section 2: add 1 there and reduce Children by 1. · ' +
+      'यहाँ केवल ' + c + ' वर्ष या उससे कम आयु के बच्चे। ' + (c + 1) + ' वर्ष या उससे बड़े बच्चे को सेक्शन 2 में "' + (c + 1) + ' वर्ष और उससे अधिक आयु के लोग" में गिनें: वहाँ 1 बढ़ाएँ और बच्चों में 1 घटाएँ।';
+    if (!isKidTab(i) && a <= c) return tabName(i) + ': this person is ' + c + ' or younger. Count them under "Children aged ' + c + ' and below" in section 2: add 1 there and reduce the first count by 1. · ' +
+      c + ' वर्ष या उससे कम आयु वालों को सेक्शन 2 में "बच्चे" में गिनें।';
+    return '';
+  }
+  function checkAge(i) { var m = ageMsg(i), el = $('ageErr' + i); if (el) el.textContent = m; return m; }
+  function isChild(i) { var a = Number(val('age' + i)); return a > 0 && a <= (cfg.childAge || 6); }
+
+  function updateAmount() {
+    if (!priced()) return;
+    var total = 0, parts = {}, missing = 0;
+    if (stay.type !== 'Sharing') { total = stay.amount; parts[stay.label] = 1; if (kids) parts['child (free)'] = kids; }
+    else for (var i = 0; i < count; i++) {
+      if (!wantsBed(i)) { parts['child (free)'] = (parts['child (free)'] || 0) + 1; continue; }
+      var o = cfg.options.filter(function (x) { return x.code === val('option' + i); })[0];
+      if (!o) { missing++; continue; }
+      total += o.price;
+      parts[o.label] = (parts[o.label] || 0) + 1;
+    }
+    $('amt').textContent = money(total);
+    $('breakdown').textContent = Object.keys(parts).map(function (k) { return parts[k] + ' × ' + k; }).join(', ') + (missing ? (Object.keys(parts).length ? ' · ' : '') + missing + ' person(s) still to choose' : '');
+    if (!$('paid').dataset.typed) $('paid').placeholder = total || '';
+    var note = 'KDY ' + (val('name0') || '').slice(0, 20) + ' x' + count;
+    var uri = 'upi://pay?pa=' + encodeURIComponent(cfg.upiId) + '&pn=' + encodeURIComponent(cfg.payee) + (total ? '&am=' + total + '.00' : '') + '&cu=INR&tn=' + encodeURIComponent(note);
+    $('upiLink').href = uri;
+    $('upiLink').innerHTML = '₹ Pay' + (total ? ' Rs ' + money(total) : '') + ' with a UPI app <span class="hi">· UPI ऐप से भुगतान करें</span>';
+    $('qr').innerHTML = '';
+    if (window.QRCode) new QRCode($('qr'), { text: uri, width: 140, height: 140 });
+    else $('qr').textContent = 'QR could not load. Use the UPI ID.';
+  }
+
+  // Photos are shrunk in the browser (max 1600 px, JPEG) so uploads are quick on mobile data.
+  function readFile(i, file) {
+    var ok = $('fileOk' + i);
+    files[i] = null; ok.textContent = '';
+    if (!file) return;
+    if (file.type === 'application/pdf' || !/^image\/(jpeg|png|webp)$/.test(file.type)) {
+      if (file.size > 6 * 1024 * 1024) { ok.textContent = ''; alertMsg('The file for person ' + (i + 1) + ' is larger than 6 MB. Please take a photo instead.'); $('file' + i).value = ''; return; }
+      var r = new FileReader();
+      r.onload = function () { files[i] = { name: file.name, type: file.type || 'application/octet-stream', data: String(r.result).split(',')[1] }; ok.textContent = 'Attached: ' + file.name; markTabs(false); };
+      r.readAsDataURL(file);
+      return;
+    }
+    ok.textContent = 'Preparing photo…';
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function () {
+      var s = Math.min(1, 1600 / Math.max(img.width, img.height));
+      var c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      files[i] = { name: file.name.replace(/\.\w+$/, '') + '.jpg', type: 'image/jpeg', data: c.toDataURL('image/jpeg', 0.82).split(',')[1] };
+      // small copy for the key desk (works on a weak network)
+      var t = Math.min(1, 520 / Math.max(img.width, img.height)), c2 = document.createElement('canvas');
+      c2.width = Math.round(img.width * t); c2.height = Math.round(img.height * t);
+      c2.getContext('2d').drawImage(img, 0, 0, c2.width, c2.height);
+      files[i].thumb = c2.toDataURL('image/jpeg', 0.6).split(',')[1];
+      ok.textContent = 'Attached: ' + file.name;
+      markTabs(false);
+    };
+    img.onerror = function () { ok.textContent = ''; alertMsg('That photo could not be read. Please try another photo or a PDF.'); };
+    img.src = url;
+  }
+  // Payment screenshot (13 Dec, Jai): optional, instead of or with the UTR.
+  var payShot = null, payShotBusy = false;
+  $('payShot').addEventListener('change', function () {
+    var file = this.files[0], ok = $('payShotOk');
+    payShot = null; ok.textContent = '';
+    if (!file) return;
+    if (!/^image\//.test(file.type)) {
+      if (file.size > 6 * 1024 * 1024) { this.value = ''; alertMsg('The payment screenshot is larger than 6 MB.'); return; }
+      payShotBusy = true;
+      var r = new FileReader();
+      r.onload = function () { payShot = { name: file.name, type: file.type || 'application/pdf', data: String(r.result).split(',')[1] }; payShotBusy = false; ok.textContent = 'Attached: ' + file.name; };
+      r.readAsDataURL(file);
+      return;
+    }
+    payShotBusy = true; ok.textContent = 'Preparing screenshot…';
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function () {
+      var k = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      payShot = { name: 'screenshot.jpg', type: 'image/jpeg', data: c.toDataURL('image/jpeg', 0.85).split(',')[1] };
+      payShotBusy = false; ok.textContent = 'Attached: ' + file.name;
+    };
+    img.onerror = function () { payShotBusy = false; ok.textContent = ''; alertMsg('That screenshot could not be read. Please try another file.'); };
+    img.src = url;
+  });
+  function alertMsg(t) { $('err').textContent = t; }
+
+  $('copyUpi').addEventListener('click', function () {
+    try { navigator.clipboard.writeText(cfg.upiId); this.textContent = 'Copied'; } catch (e) {}
+  });
+
+  function memberError(m, i) {
+    if (!m.name || !m.age || !m.gender) return tabName(i) + ': please fill name, age and gender.';
+    if (!(Number(m.age) > 0 && Number(m.age) < 111)) return tabName(i) + ': please check the age.';
+    var ae = ageMsg(i); if (ae) return ae;
+    if (digits(m.phone).length !== 10) return tabName(i) + ': phone number must be 10 digits.';
+    if (i > 0 && !m.relation) return tabName(i) + ': please fill the relation.';
+    if (stay && stay.type === 'Sharing' && wantsBed(i) && !m.option) return tabName(i) + ': please choose bed or mattress.';
+    if (!isChild(i) && !m.idType) return tabName(i) + ': please choose the ID type.';
+    if (!isChild(i) && !m.file) return tabName(i) + ': please upload a photo of the ID.';
+    return '';
+  }
+  function markTabs(show) {
+    var ms = readMembers();
+    ms.forEach(function (m, i) {
+      var bad = !!memberError(m, i), t = $('tab' + i);
+      t.classList.toggle('bad', bad && (show || t.classList.contains('bad')));
+      t.innerHTML = tabName(i) + (bad ? '' : '<span class="tick">✓</span>');
+    });
+    setTimeout(gate, 0);
+  }
+
+  function digits(s) { return String(s || '').replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, ''); }
+
+  function check(d, ms) {
+    var req = ['contactName','phone','city','state','emName','emRel','emPhone'];
+    for (var i = 0; i < req.length; i++) if (!String(d[req[i]] || '').trim()) { $(req[i]).focus(); return 'Please fill all contact fields marked *.'; }
+    if (digits(d.phone).length !== 10) { $('phone').focus(); return 'WhatsApp number must be 10 digits.'; }
+    if (digits(d.emPhone).length !== 10) { $('emPhone').focus(); return 'Emergency number must be 10 digits.'; }
+    if (d.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) { $('email').focus(); return 'Please enter a valid email, or leave it empty.'; }
+    if (!adults) { $('adults').focus(); return 'Please choose how many adults are coming.'; }
+    if (!stay) return 'Please choose where you would like to stay.';
+    if (stay.type === 'Family' && count < 2) return 'Family rooms are for families of 2 or more.';
+    if (!d.arrival || !d.departure || !d.travel) return 'Please fill arrival, departure and travel.';
+    markTabs(true);
+    for (var j = 0; j < ms.length; j++) { var e = memberError(ms[j], j); if (e) { showTab(j); $('tabs').scrollIntoView({ block: 'center' }); return e; } }
+    if (phoneMismatch()) { showTab(0); popup(SAME_MSG.replace('{n}', esc(val('phone')))); return 'Person 1 phone number must be the same as the WhatsApp number in section 1.'; }
+    if (!ms.some(function (m, k) { return !isChild(k); })) return 'At least one person must be above ' + (cfg.childAge || 6) + ' years.';
+    if (priced() && d.utr && !/^\d{12}$/.test(String(d.utr))) { $('utr').focus(); return 'UPI transaction ID must be 12 digits, or leave it empty to pay later.'; }
+    if (payShotBusy) return 'The payment screenshot is still being prepared. Please wait a moment.';
+    if (!(d.d1 && d.d2 && d.d3 && d.d4)) return 'Please tick all the declarations.';
+    return '';
+  }
+
+  $('reg').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target, err = $('err'); err.textContent = '';
+    var d = {}; new FormData(f).forEach(function (v, k) { if (typeof v === 'string') d[k] = v; });
+    var ms = readMembers();
+    var msg = check(d, ms);
+    if (msg) { err.textContent = msg; return; }
+    d.declare = 'yes'; d.stay = stay.code; d.emName = d.emName.trim() + ', ' + d.emRel; delete d.emRel;
+    d.members = ms.map(function (m, k) { return { name: m.name, age: m.age, gender: m.gender, relation: m.relation, phone: m.phone, option: wantsBed(k) && stay.type === 'Sharing' ? m.option : '', idType: m.idType, file: m.file, thumb: m.thumb }; });
+    if (priced() && payShot) d.payShot = payShot;
+    if (!priced()) { ['paid','utr','payer','payDate'].forEach(function (k) { delete d[k]; }); }
+    d.declAdults = String(adults); d.declKids = String(kids);
+    ['adults','kids','d1','d2','d3','d4'].forEach(function (k) { delete d[k]; });
+    var b = $('submitBtn'); b.disabled = true; b.textContent = 'Uploading and submitting…';
+    call('submitRegistration', d).then(function (r) {
+      f.classList.add('hidden');
+      $('done').classList.remove('hidden');
+      $('doneId').textContent = r.regId;
+      $('doneMsg').innerHTML = r.status === 'Paid, to verify'
+        ? 'Your booking is received. We will verify your payment and send a payment confirmation on WhatsApp' + (r.emailed ? ' and email' : '') + '. Room details come in February 2027, a few days before the program.<br><span class="hi">बुकिंग मिल गई है। भुगतान की जाँच के बाद पुष्टि भेजी जाएगी।</span>'
+        : r.payUrl
+          ? 'Thank you for registering. <span class="hi">पंजीकरण के लिए धन्यवाद।</span>' +
+            '<span class="firm"><b>Your booking is NOT confirmed yet. It is confirmed only after payment.</b><br>' +
+            'Please pay using the button below and enter the 12-digit UPI transaction ID. If you pay later, use the same link' + (r.emailed ? ' (it is also in your email)' : '; please save it') + '.<br>' +
+            '<span class="hi"><b>आपकी बुकिंग अभी पक्की नहीं है। बुकिंग भुगतान के बाद ही पक्की होगी।</b><br>नीचे दिए बटन से भुगतान करें और 12 अंकों का UTR नंबर भरें। बाद में भुगतान करना हो तो इसी लिंक का उपयोग करें।</span></span>'
+          : r.status === 'Intent'
+            ? 'Thank you for registering. Our accommodation team will call you to confirm the room and the amount.'
+            : 'Thank you. See you at Khatu Shyam Ji.';
+      if (r.payUrl) { $('payLink').href = r.payUrl; $('donePay').classList.remove('hidden'); }
+      $('doneHelp').textContent = 'Please save this Form No.' + (r.emailed ? ' A copy has been emailed to you.' : '');
+      window.scrollTo(0, 0);
+    }).catch(function (e) {
+      err.textContent = (e && e.message) || 'Something went wrong. Please try again.';
+      b.disabled = false; b.textContent = 'Submit registration';
+    });
+  });
+}
+</script>
+</body>
+</html>
