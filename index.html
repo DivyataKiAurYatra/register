@@ -9,7 +9,7 @@
 <style>
   :root { --ink:#2a1d14; --muted:#6b5a4c; --line:#e7d9cc; --bg:#fbf7f2; --card:#fff; --accent:#b4531c; --accent-soft:#fbeee4; --ok:#2f7d4f; --err:#b3261e; }
   * { box-sizing:border-box; min-width:0; }
-  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif; color:var(--ink); background:var(--bg); }
+  body { margin:0; font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif; color:var(--ink); background:var(--bg); }
   header { background:linear-gradient(160deg,#8e3b12,#c8692a); color:#fff; padding:18px 18px 24px; }
   .wrap { max-width:680px; margin:0 auto; }
   header .hi { font-size:15px; opacity:.9; }
@@ -19,7 +19,7 @@
   section.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 16px; margin:14px 0; }
   h2 { font-size:18px; margin:0 0 12px; }
   h2 small { font-weight:normal; color:var(--muted); font-size:14px; }
-  label.f { display:block; margin:12px 0 4px; font-weight:600; font-size:15px; }
+  label.f, .f { display:block; margin:14px 0 6px; font-weight:600; font-size:16px; }
   .hi { font-weight:normal; color:var(--muted); }
   header .hi { color:#fff; }
   .req::after { content:" *"; color:var(--err); }
@@ -29,21 +29,27 @@
   input:focus,select:focus,textarea:focus { outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent); }
   .row { display:grid; grid-template-columns:1fr 1fr; gap:0 12px; }
   @media (max-width:520px){ .row { grid-template-columns:1fr; } header h1 { font-size:24px; } }
-  .help { font-size:13px; color:var(--muted); margin-top:4px; }
+  .help { font-size:14px; color:var(--muted); margin-top:4px; }
+  .ticks { display:flex; flex-wrap:wrap; gap:8px; }
+  .ticks label { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #cdbcad; border-radius:10px; background:#fff; cursor:pointer; font-size:16px; }
+  .ticks label:has(input:checked) { border-color:var(--accent); background:var(--accent-soft); font-weight:600; }
+  .ticks input { width:22px; height:22px; margin:0; accent-color:var(--accent); flex:none; }
+  ul.pts, ol.pts { margin:6px 0 10px; padding-left:22px; } ul.pts li, ol.pts li { margin-bottom:6px; }
+  .rate { list-style:disc; margin:4px 0 0; padding-left:20px; }
   .opts { display:grid; gap:8px; }
   .opt { display:flex; gap:10px; align-items:flex-start; padding:12px; border:1px solid var(--line); border-radius:10px; cursor:pointer; }
   .opt:has(input:checked) { border-color:var(--accent); background:var(--accent-soft); }
   .opt.off { opacity:.45; cursor:not-allowed; }
   .opt.off .capnote { color:#b3261e; font-weight:600; }
   .capnote { font-size:13px; color:#555; }
-  .rate { font-size:13px; color:#7a3d00; font-weight:600; }
+  .rate li { font-size:15px; color:#7a3d00; font-weight:600; }
   .camrow { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
   .btn-cam { background:#fff; color:var(--accent); border:2px solid var(--accent); font-weight:700; padding:10px 14px; border-radius:8px; font:inherit; font-weight:700; cursor:pointer; }
   .locked { opacity:.45; }
   .locked > :not(.lockmsg) { pointer-events:none; user-select:none; }
   .lockmsg { display:none; margin:0 0 10px; padding:8px 12px; border-radius:8px; background:#fff3cd; color:#7a4b00; font-size:14px; font-weight:600; }
   .locked > .lockmsg { display:block; }
-  .opt input { margin-top:4px; accent-color:var(--accent); width:18px; height:18px; flex:none; }
+  .opt > input { margin-top:3px; accent-color:var(--accent); width:22px; height:22px; flex:none; }
   .opt .price { margin-left:auto; font-weight:700; font-size:14px; flex:none; max-width:84px; text-align:right; }
   .hidden { display:none !important; }
   .acw { position:relative; }
@@ -75,7 +81,7 @@
   .check { display:flex; gap:10px; margin:10px 0; align-items:flex-start; }
   ol.decl { margin:10px 0 4px; padding-left:22px; line-height:1.5; }
   ol.decl li { margin-bottom:8px; }
-  .check input { width:18px; height:18px; margin-top:3px; accent-color:var(--accent); flex:none; }
+  .check input { width:24px; height:24px; margin-top:3px; accent-color:var(--accent); flex:none; }
   .firm { display:block; margin:12px 0 4px; padding:12px 14px; border:2px solid #c62828; background:#fdecea; color:#7f1d1d; border-radius:8px; font-size:15px; text-align:left; }
   .firm .hi { color:#7f1d1d; }
   .notice { border-left:4px solid var(--accent); background:var(--accent-soft); padding:10px 12px; border-radius:6px; font-size:14px; margin:10px 0; }
@@ -112,7 +118,6 @@
   <form id="reg" class="hidden" novalidate>
     <section class="card" id="s1">
       <h2>1. Contact <small>संपर्क</small></h2>
-      <p class="help" style="margin-top:-6px">One form for up to 5 adults coming together, with their children. One WhatsApp number (and email, if you have one) for the whole group.</p>
       <label class="f req" for="contactName">Your full name (person filling this form) <span class="hi">फॉर्म भरने वाले का पूरा नाम</span></label>
       <input id="contactName" name="contactName" type="text" autocomplete="name" required>
       <div class="row">
@@ -120,23 +125,19 @@
           <input id="phone" name="phone" type="tel" inputmode="numeric" placeholder="10 digits" maxlength="10" required><div class="count" id="phoneCount"></div></div>
         <div><label class="f" for="email">Email (optional) <span class="hi">ईमेल (वैकल्पिक)</span></label>
           <input id="email" name="email" type="email" autocomplete="email">
-          <div class="help">Confirmations come on WhatsApp, and by email if you give one.</div></div>
+</div>
       </div>
       <div class="row">
         <div><label class="f req" for="city">City / town <span class="hi">शहर / कस्बा</span></label>
           <div class="acw"><input id="city" name="city" type="text" required autocomplete="off" placeholder="Start typing, e.g. Jaipur">
             <div class="ac-list hidden" id="cityList" role="listbox"></div></div>
-          <div class="help">Not in the list? Type your town and choose the state.<br><span class="hi">सूची में नहीं है? अपना कस्बा लिखें और राज्य चुनें।</span></div></div>
-        <div><label class="f req" for="state">State <span class="hi">राज्य</span></label>
+          </div>
+        <div id="stateBox" class="hidden"><label class="f req" for="state">State <span class="hi">राज्य</span></label>
           <select id="state" name="state" required><option value="">Select</option></select></div>
       </div>
       <div class="row">
         <div><label class="f req" for="emName">Emergency contact name <span class="hi">आपातकालीन संपर्क का नाम</span></label>
           <input id="emName" name="emName" type="text" required></div>
-        <div><label class="f req" for="emRel">Relation <span class="hi">संबंध</span></label>
-          <select id="emRel" name="emRel" required><option value="">Select</option><option>Father</option><option>Mother</option><option>Wife</option><option>Husband</option><option>Son</option><option>Daughter</option><option>Brother</option><option>Sister</option><option>Friend</option><option>Other</option></select></div>
-      </div>
-      <div class="row">
         <div><label class="f req" for="emPhone">Emergency number <span class="hi">आपातकालीन नंबर</span></label>
           <input id="emPhone" name="emPhone" type="tel" inputmode="numeric" placeholder="10 digits" maxlength="10" required><div class="count" id="emPhoneCount"></div></div>
       </div>
@@ -145,35 +146,42 @@
     <section class="card" id="s2">
       <div class="lockmsg">🔒 Please fill section 1 (Contact) first. · पहले सेक्शन 1 (संपर्क) भरें।</div>
       <h2>2. Stay <small>ठहरने की व्यवस्था</small></h2>
-      <div class="notice" style="margin-top:-4px"><b>All prices below are for the full 4 days (11 to 14 Feb), not per night.</b> Shared room: price per person for 4 days. Whole room: one price for the room for 4 days.<br>
-        <span class="hi"><b>नीचे दिए सभी शुल्क पूरे 4 दिनों (11 से 14 फ़रवरी) के लिए हैं, प्रति रात नहीं।</b> साझा कमरा: प्रति व्यक्ति 4 दिनों का शुल्क। पूरा कमरा: 4 दिनों के लिए पूरे कमरे का एक शुल्क।</span></div>
-      <p class="help">Stay: 11 Feb 11 AM to 14 Feb 12 PM.
-        Children up to 6 years stay with their parents at no charge; in shared rooms you can book a separate cot or mattress for a child at the same price. One child per adult; 7 years and above count as adults.
-        <span class="hi">6 वर्ष तक के बच्चे माता-पिता के साथ निःशुल्क रहेंगे; साझा कमरे में बच्चे के लिए अलग पलंग या गद्दा उसी शुल्क पर ले सकते हैं। एक वयस्क के साथ एक बच्चा; 7 वर्ष और उससे ऊपर वयस्क माने जाएँगे।</span></p>
+      <ul class="pts notice" style="margin-top:-4px;padding-left:30px">
+        <li><b>Prices are for all 4 days, not per night.</b> <span class="hi">शुल्क पूरे 4 दिनों का है, प्रति रात नहीं।</span></li>
+        <li>Children 6 and under stay free with their parents. <span class="hi">6 वर्ष तक के बच्चे माता-पिता के साथ निःशुल्क।</span></li>
+        <li id="roomContact" class="hidden"></li>
+      </ul>
       <div class="row">
         <div><label class="f req" for="adults">People aged 7 and above, including you <span class="hi">7 वर्ष और उससे अधिक आयु के लोग, आप सहित</span></label>
           <select id="adults" name="adults" required><option value="">Select</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
         <div><label class="f req" for="kids">Children aged 6 and below <span class="hi">6 वर्ष और उससे कम आयु के बच्चे</span></label>
           <select id="kids" name="kids"><option>0</option></select></div>
       </div>
-      <div class="help" id="roomContact"></div>
       <label class="f req">Where would you like to stay? <span class="hi">कहाँ ठहरना चाहेंगे?</span></label>
       <div id="stays" class="opts" role="radiogroup" aria-label="Stay"></div>
       <div id="stayNote" class="notice hidden"></div>
-      <div class="row">
-        <div><label class="f req" for="arrival">Arrival <span class="hi">आगमन</span></label>
-          <select id="arrival" name="arrival" required><option value="">Select</option><option>10 Feb, evening</option><option>11 Feb, morning</option><option>11 Feb, afternoon</option><option>Later</option></select></div>
-        <div><label class="f req" for="departure">Departure <span class="hi">प्रस्थान</span></label>
-          <select id="departure" name="departure" required><option value="">Select</option><option>14 Feb, after program</option><option>14 Feb, evening</option><option>15 Feb</option><option>Earlier</option></select></div>
-      </div>
-      <label class="f req" for="travel">How are you travelling? <span class="hi">यात्रा का साधन</span></label>
-      <select id="travel" name="travel" required><option value="">Select</option><option>Own car</option><option>Taxi / Cab</option><option>Bus</option><option>Train to Ringas</option></select>
+      <div class="f">Arrival (optional) <span class="hi">आगमन (वैकल्पिक)</span></div>
+      <div class="ticks" role="radiogroup">
+        <label><input type="radio" name="arrival" value="10 Feb, evening">10 Feb evening <span class="hi">· 10 फ़र. शाम</span></label>
+        <label><input type="radio" name="arrival" value="11 Feb, morning">11 Feb morning <span class="hi">· 11 फ़र. सुबह</span></label>
+        <label><input type="radio" name="arrival" value="Later">Later <span class="hi">· बाद में</span></label></div>
+      <div class="f">Departure (optional) <span class="hi">प्रस्थान (वैकल्पिक)</span></div>
+      <div class="ticks" role="radiogroup">
+        <label><input type="radio" name="departure" value="14 Feb, after program">14 Feb after program <span class="hi">· 14 फ़र. कार्यक्रम के बाद</span></label>
+        <label><input type="radio" name="departure" value="14 Feb, evening">14 Feb evening <span class="hi">· 14 फ़र. शाम</span></label>
+        <label><input type="radio" name="departure" value="Earlier">Earlier <span class="hi">· पहले</span></label></div>
+      <div class="f">How are you travelling? (optional) <span class="hi">यात्रा का साधन (वैकल्पिक)</span></div>
+      <div class="ticks" role="radiogroup">
+        <label><input type="radio" name="travel" value="Own car">Own car <span class="hi">· अपनी कार</span></label>
+        <label><input type="radio" name="travel" value="Taxi / Cab">Taxi <span class="hi">· टैक्सी</span></label>
+        <label><input type="radio" name="travel" value="Bus">Bus <span class="hi">· बस</span></label>
+        <label><input type="radio" name="travel" value="Train to Ringas">Train <span class="hi">· ट्रेन</span></label></div>
     </section>
 
     <section class="card hidden" id="peopleSection">
       <div class="lockmsg">🔒 Please complete section 2 (Stay) first. · पहले सेक्शन 2 (ठहरना) पूरा करें।</div>
       <h2>3. People <small>सदस्यों की जानकारी</small></h2>
-      <p class="help" style="margin-top:-6px">Fill one tab for each person, with age and phone number. Upload a clear photo of each adult's ID (Aadhaar, voter ID, driving licence, passport). For children the ID is optional.<br><span class="hi">हर वयस्क के पहचान पत्र की साफ़ फोटो अपलोड करें। बच्चों के लिए वैकल्पिक।</span></p>
+      <p class="help" style="margin-top:-6px">Fill one tab for each person. <span class="hi">हर व्यक्ति के लिए एक टैब भरें।</span></p>
       <div class="tabs" id="tabs" role="tablist"></div>
       <div id="members"></div>
     </section>
@@ -181,8 +189,11 @@
     <section class="card hidden" id="paySection">
       <div class="lockmsg">🔒 Please complete section 3 (People) first. · पहले सेक्शन 3 (सदस्य) पूरा करें।</div>
       <h2>4. Payment <small>भुगतान</small></h2>
-      <div class="notice" style="margin-top:0;font-size:15px"><b>How to pay · भुगतान कैसे करें</b><br>Choose your stay first, then pay the amount shown. After paying, copy the 12-digit <b>UPI transaction ID (UTR / UPI Ref No.)</b> from your payment app and enter it below, or upload the payment screenshot.<br>
-        <span class="hi">पहले रहने का विकल्प चुनें, फिर दिखाई गई राशि का भुगतान करें। भुगतान के बाद अपने पेमेंट ऐप से 12 अंकों का <b>UPI ट्रांज़ैक्शन आईडी (UTR / UPI Ref No.)</b> नीचे भरें, या भुगतान का स्क्रीनशॉट अपलोड करें।</span></div>
+      <ol class="pts notice" style="margin-top:0;font-size:16px;padding-left:30px">
+        <li>On a laptop, scan the QR. On a mobile or tablet, tap the Pay button. <span class="hi">लैपटॉप पर QR स्कैन करें। मोबाइल या टैबलेट पर Pay बटन दबाएँ।</span></li>
+        <li>After paying, take a screenshot. <span class="hi">भुगतान के बाद स्क्रीनशॉट लें।</span></li>
+        <li>Upload it here, or send it on WhatsApp. <span class="hi">यहाँ अपलोड करें, या व्हाट्सएप पर भेजें।</span></li>
+      </ol>
       <div class="pay">
         <div id="qr" aria-label="UPI QR code"></div>
         <div>
@@ -192,35 +203,24 @@
           <div style="margin:6px 0">UPI ID: <span class="upi" id="upiId"></span> <button type="button" class="btn-ghost" id="copyUpi" style="padding:4px 10px">Copy</button></div>
           <div class="help">Name <span class="hi">नाम</span>: <span id="payee"></span></div>
           <a id="upiLink" class="btn-upi">₹ Pay with a UPI app <span class="hi">· UPI ऐप से भुगतान करें</span></a>
-          <div class="help">On a phone, tap the button. On a computer, scan the QR.<br>फ़ोन पर बटन दबाएँ। कंप्यूटर पर QR कोड स्कैन करें।</div>
         </div>
       </div>
-      <div class="firm" id="shotBox"></div>
-      <div class="row">
-        <div><label class="f" for="utr">UPI transaction ID (12 digits) <span class="hi">UTR नंबर (12 अंक)</span></label><input id="utr" name="utr" type="text" inputmode="numeric" maxlength="12"><div class="count" id="utrCount"></div></div>
-        <div><label class="f" for="paid">Amount paid (Rs) <span class="hi">भुगतान राशि</span></label><input id="paid" name="paid" type="number" min="1"></div>
-      </div>
-      <div><label class="f" for="payShot">Or upload the payment screenshot <span class="hi">या भुगतान का स्क्रीनशॉट अपलोड करें</span></label><input id="payShot" type="file" accept="image/*,application/pdf"><div class="help" id="payShotOk"></div></div>
-      <div class="row">
-        <div><label class="f" for="payer">Name of the person who paid <span class="hi">भुगतानकर्ता का नाम</span></label><input id="payer" name="payer" type="text"></div>
-        <div><label class="f" for="payDate">Payment date <span class="hi">भुगतान तिथि</span></label><input id="payDate" name="payDate" type="date"></div>
-      </div>
-      <p class="help">Room payment is non-refundable and non-transferable. This is separate from the anna prasadam donation.<br>
-        <span class="hi">कमरे का भुगतान न वापस होगा, न किसी और के नाम होगा। यह अन्न प्रसादम दान से अलग है।</span></p>
+      <div class="f">Payment screenshot <span class="hi">भुगतान का स्क्रीनशॉट</span></div>
+      <div class="ticks" role="radiogroup">
+        <label><input type="radio" name="payVia" value="upload">Upload here <span class="hi">· यहाँ अपलोड करें</span></label>
+        <label><input type="radio" name="payVia" value="whatsapp"><span>Send on WhatsApp<span id="waTo"></span> <span class="hi">· व्हाट्सएप पर भेजूँगा</span></span></label></div>
+      <div id="shotWrap" class="hidden" style="margin-top:10px"><input id="payShot" type="file" accept="image/*,application/pdf"><div class="ok" id="payShotOk"></div></div>
+      <p class="help">Non-refundable and non-transferable. <span class="hi">न वापस होगा, न किसी और के नाम।</span></p>
     </section>
 
     <section class="card" id="sDecl">
       <div class="lockmsg">🔒 Please complete the sections above first. · पहले ऊपर के सेक्शन पूरे करें।</div>
       <h2 id="declH">Declaration <small>घोषणा</small></h2>
-      <label class="f" for="notes">Anything we should know? (health, diet, help needed) <span class="hi">कोई विशेष जानकारी</span></label>
+      <label class="f" for="notes">Anything we should know? (optional) <span class="hi">कोई विशेष जानकारी (वैकल्पिक)</span></label>
       <textarea id="notes" name="notes" rows="2"></textarea>
-      <ol class="decl">
-        <li>The information I have given is correct, for everyone in this form. <span class="hi">दी गई जानकारी सही है।</span></li>
-        <li>We will attend at our own risk and will take care of our own health and medicines. <span class="hi">हम अपनी ज़िम्मेदारी पर आ रहे हैं और अपने स्वास्थ्य व दवाइयों का ध्यान स्वयं रखेंगे।</span></li>
-        <li>We will follow the venue rules: vegetarian food, no alcohol or smoking, program timings. <span class="hi">हम स्थल के नियमों का पालन करेंगे: केवल शाकाहारी भोजन, शराब या धूम्रपान नहीं, कार्यक्रम के समय का पालन।</span></li>
-        <li>We agree that photos and videos taken at the program may be used by PSSM. <span class="hi">हम सहमत हैं कि कार्यक्रम में ली गई फ़ोटो और वीडियो का उपयोग PSSM कर सकता है।</span></li>
-      </ol>
-      <label class="check"><input type="checkbox" name="d1" required><span><b>I agree to all of the above, for everyone in this form.</b> <span class="hi">मैं इस फ़ॉर्म के सभी लोगों की ओर से ऊपर दी गई सभी बातों से सहमत हूँ।</span></span></label>
+      <p style="margin:12px 0 4px">The details are correct. We come at our own risk, follow the venue rules (vegetarian food, no alcohol or smoking), and agree that program photos and videos may be used by PSSM.<br>
+        <span class="hi">दी गई जानकारी सही है। हम अपनी ज़िम्मेदारी पर आ रहे हैं, स्थल के नियमों (शाकाहारी भोजन, शराब/धूम्रपान नहीं) का पालन करेंगे, और कार्यक्रम की फ़ोटो/वीडियो का उपयोग PSSM कर सकता है।</span></p>
+      <label class="check"><input type="checkbox" name="d1" required><span><b>I agree, for everyone in this form.</b> <span class="hi">मैं सभी की ओर से सहमत हूँ।</span></span></label>
       <div id="err" class="error" role="alert"></div>
       <button class="btn-main" id="submitBtn" type="submit">Submit registration</button>
     </section>
@@ -261,8 +261,9 @@
   var PROPS = { JB: ['Jangid Bhavan (dharamshala)', 'जांगिड़ भवन (धर्मशाला)', 'Short distance from the venue'], KB: ['Khatu Bagh Resort', 'खाटू बाग रिसॉर्ट', 'Program venue'] };
   var PROP_ORDER = ['JB', 'KB', 'SH'];
   var adults = 0, kids = 0;
-  var RELS = ['Father', 'Mother', 'Wife', 'Husband', 'Son', 'Daughter', 'Brother', 'Sister', 'Friend', 'Other'];
-  var ID_TYPES = ['Aadhaar card', 'Voter ID', 'Driving licence', 'Passport', 'PAN card', 'School ID / birth certificate (child)', 'Other photo ID'];
+      // Radio groups (Jai, 19 Dec: tick boxes, one choice each).
+  function rv(n) { var x = document.querySelector('input[name="' + n + '"]:checked'); return x ? x.value : ''; }
+  function setR(n, v) { var x = document.querySelector('input[name="' + n + '"][value="' + String(v).replace(/"/g, '') + '"]'); if (x) x.checked = true; }
   // Hosted on GitHub Pages (16 Dec, Jai): the page talks to the Google script in the background as a JSON API.
   var API = 'https://script.google.com/macros/s/AKfycbySzB0b8Q5dp2IllSGpFJ1j4fBbq6uEvWqszw7YmOMp3525XnEtVcjMM7vBmHbMtKpq/exec';
   var live = true;
@@ -289,7 +290,10 @@
     var sel = $('state'), inp = $('city'), list = $('cityList'), shown = [], on = -1;
     STATES.concat(['Outside India']).forEach(function (s) { var o = document.createElement('option'); o.textContent = s; sel.appendChild(o); });
     function close() { list.classList.add('hidden'); on = -1; }
-    function pick(c) { inp.value = c.n; sel.value = c.s; close(); }
+    function pick(c) { inp.value = c.n; sel.value = c.s; close(); syncState(); }
+    // Jai, 19 Dec: the state is filled from the city list and shown only for towns not in the list.
+    function syncState() { var q = inp.value.trim().toLowerCase(); var known = !!q && cities.some(function (c) { return c.k === q && c.s === sel.value; }); $('stateBox').classList.toggle('hidden', known || !q); }
+    inp.addEventListener('input', syncState); inp.addEventListener('change', function () { setTimeout(syncState, 200); });
     function render() {
       var q = inp.value.trim().toLowerCase();
       if (q.length < 2) { close(); return; }
@@ -318,13 +322,14 @@
     inp.addEventListener('blur', function () {
       setTimeout(close, 150);
       var q = inp.value.trim().toLowerCase(), m = cities.filter(function (c) { return c.k === q; });
-      if (m.length) { inp.value = m[0].n; if (m.length === 1 && !sel.value) sel.value = m[0].s; }
+      if (m.length) { inp.value = m[0].n; if (m.length === 1 && !m.some(function (c) { return c.s === sel.value; })) sel.value = m[0].s; }
+      syncState();
     });
   })();
 
   function call(fn, arg) {
     return new Promise(function (res, rej) {
-      if (!live) { setTimeout(function () { fn === 'getConfig' ? res(PREVIEW) : res({ ok:true, regId:'KDY-0001 (preview)', status: (arg.utr || arg.payShot) ? 'Paid, to verify' : 'Intent', payUrl: !(arg.utr || arg.payShot) ? '#pay' : '', emailed: !!arg.email }); }, 500); return; }
+      if (!live) { setTimeout(function () { fn === 'getConfig' ? res(PREVIEW) : res({ ok:true, regId:'KDY-0001 (preview)', status: (arg.payVia === 'whatsapp' || arg.payShot) ? 'Paid, to verify' : 'Intent', payUrl: !(arg.payVia === 'whatsapp' || arg.payShot) ? '#pay' : '', emailed: !!arg.email }); }, 500); return; }
       api(fn, arg, fn !== 'submitRegistration').then(res, rej);   // never auto-resend a submission
     });
   }
@@ -341,38 +346,35 @@
     if (!c.open) { $('closed').classList.remove('hidden'); return; }
     $('reg').classList.remove('hidden');
     $('upiId').textContent = c.upiId; $('payee').textContent = c.payee;
-    if (c.accommodationContact) $('roomContact').innerHTML = 'Room booking queries · कमरे से जुड़े प्रश्न: <b>' + esc(c.accommodationContact) + '</b>';
-    if (c.payShotContact) $('shotBox').innerHTML = '<b>After paying, upload the payment screenshot below, or send it on WhatsApp to ' + esc(c.payShotContact) + '.</b><br><span class="hi"><b>भुगतान के बाद स्क्रीनशॉट नीचे अपलोड करें, या व्हाट्सएप पर ' + esc(c.payShotContact) + ' को भेजें।</b></span>';
-    else $('shotBox').classList.add('hidden');
+    if (c.accommodationContact) { $('roomContact').innerHTML = 'Room queries: <b>' + esc(c.accommodationContact) + '</b> <span class="hi">कमरे से जुड़े प्रश्न</span>'; $('roomContact').classList.remove('hidden'); }
+    if (c.payShotContact) $('waTo').textContent = ' to ' + c.payShotContact;
     // Jai, 16 Dec: grouped by property (Jangid Bhavan, Khatu Bagh, Sanvariya); every property shows bed and mattress prices per person for 4 days.
     PROP_ORDER.forEach(function (p) {
       var o = PROPS[p] ? c.options.filter(function (x) { return x.type === 'Sharing' && x.code.split('-')[0] === p; }) : [];
       if (o.length) {
         var prices = o.map(function (x) { return x.price; });
-        var rate = o.map(function (x) { return x.label + ': Rs ' + money(x.price) + ' per person for 4 days'; }).join(' · ');
-        var rateHi = o.map(function (x) { return x.labelHi + ': Rs ' + money(x.price) + ' प्रति व्यक्ति, 4 दिन'; }).join(' · ');
+        var rate = o.map(function (x) { return x.label + ' <span class="hi">' + x.labelHi + '</span>: Rs ' + money(x.price) + ' per person'; });
         stays.push({ code: 'SHARE-' + p, type: 'Sharing', prop: p, label: PROPS[p][0] + ': shared room', labelHi: PROPS[p][1] + ': साझा कमरा',
-          rate: rate, rateHi: rateHi,
-          note: PROPS[p][2] + '. Single people share with others (men and women in separate rooms). A group gets a room together.',
+          rate: rate, note: '',
           price: 'Rs ' + money(Math.min.apply(null, prices)) + (prices.length > 1 ? ' to ' + money(Math.max.apply(null, prices)) : '') + ' per person, 4 days' });
       }
       c.options.forEach(function (o) {
         if (o.type === 'Sharing' || o.type === 'None' || o.code.split('-')[0] !== p) return;
-        stays.push({ code: o.code, type: o.type, label: o.label, labelHi: o.labelHi, note: o.note, cap: o.cap || 0, amount: o.price || 0,
-          price: o.price ? 'Rs ' + money(o.price) + ' per room, 4 days' : 'On call' });
+        stays.push({ code: o.code, type: o.type, label: o.label, labelHi: o.labelHi, note: '', cap: o.cap || 0, amount: o.price || 0,
+          rate: [o.price ? 'Rs ' + money(o.price) + ' for the room <span class="hi">पूरे कमरे का</span>' : 'Price on call'] });
       });
     });
     c.options.forEach(function (o) {   // any other property added later in Options
       if (o.type === 'Sharing' || o.type === 'None' || PROP_ORDER.indexOf(o.code.split('-')[0]) >= 0) return;
-      stays.push({ code: o.code, type: o.type, label: o.label, labelHi: o.labelHi, note: o.note, cap: o.cap || 0, amount: o.price || 0,
-        price: o.price ? 'Rs ' + money(o.price) + ' per room, 4 days' : 'On call' });
+      stays.push({ code: o.code, type: o.type, label: o.label, labelHi: o.labelHi, note: '', cap: o.cap || 0, amount: o.price || 0,
+        rate: [o.price ? 'Rs ' + money(o.price) + ' for the room' : 'Price on call'] });
     });
     $('stays').innerHTML = stays.map(function (s) {
       return '<label class="opt" data-cap="' + (s.cap || 0) + '"><input type="radio" name="stay" value="' + esc(s.code) + '">' +
         '<span><b>' + esc(s.label) + '</b><br><span class="hi">' + esc(s.labelHi) + '</span>' +
-        (s.rate ? '<br><span class="rate">' + esc(s.rate) + '<br><span class="hi">' + esc(s.rateHi) + '</span></span>' : '') +
+        (s.rate ? '<ul class="rate">' + s.rate.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul>' : '') +
         (s.note ? '<br><span class="help">' + esc(s.note) + '</span>' : '') +
-        (s.cap ? '<br><span class="capnote">' + capNote(s) + '</span>' : '') + '</span><span class="price">' + esc(s.price) + '</span></label>';
+        (s.cap ? '<br><span class="capnote">' + capNote(s) + '</span>' : '') + '</span></label>';
     }).join('');
     document.querySelectorAll('input[name=stay]').forEach(function (r) { r.addEventListener('change', onStay); });
     adults = Number(val('adults')) || 0; fitStays(); gate();
@@ -407,10 +409,10 @@
   // Jai, 13 Dec: sections open one after another; each opens once the one before it is filled.
   var opened = 1;
   function sec1ok() {
-    return !!(val('contactName') && digits(val('phone')).length === 10 && val('city') && val('state') && val('emName') && val('emRel') &&
+    return !!(val('contactName') && digits(val('phone')).length === 10 && val('city') && val('state') && val('emName') &&
       digits(val('emPhone')).length === 10 && (!val('email') || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('email'))));
   }
-  function sec2ok() { return !!(adults && stay && val('arrival') && val('departure') && val('travel') && !(stay.type === 'Family' && count < 2)); }
+  function sec2ok() { return !!(adults && stay && !(stay.type === 'Family' && count < 2)); }
   function sec3ok() {
     if (!count) return false;
     var ms = readMembers();
@@ -443,17 +445,13 @@
   }
   digitBox($('phone'), 10, $('phoneCount'));
   digitBox($('emPhone'), 10, $('emPhoneCount'));
-  digitBox($('utr'), 12, $('utrCount'));
-  $('phone').addEventListener('input', function () {
-    var p = $('phone0');
-    if (p && (!p.value || p.dataset.auto === '1')) { p.value = this.value; p.dataset.auto = '1'; markTabs(false); }
-  });
+  $('phone').addEventListener('input', function () { fillKidPhones(); markTabs(false); });
   function popup(msg, then) {
     $('modalMsg').innerHTML = msg; $('modal').classList.remove('hidden'); $('modalOk').focus();
     $('modalOk').onclick = function () { $('modal').classList.add('hidden'); if (then) then(); };
   }
   var SAME_MSG = 'Person 1’s phone number must be the same as the WhatsApp number in section 1 (<b>' + '{n}' + '</b>). Please keep them the same.<br><span class="hi">पहले व्यक्ति का फ़ोन नंबर वही होना चाहिए जो सेक्शन 1 में व्हाट्सएप नंबर भरा है।</span>';
-  function phoneMismatch() { return count && val('phone0') && val('phone') && val('phone0') !== val('phone'); }
+  function phoneMismatch() { return false; }   // person 1 uses the WhatsApp number (19 Dec)
 
   function setCount(n) {
     // Keep what was typed for people who stay in the list.
@@ -469,17 +467,16 @@
     }).join('');
     files.length = n;
     keep.slice(0, n).forEach(function (m, i) {
-      ['name', 'age', 'gender', 'relation', 'phone', 'idType'].forEach(function (k) { var el = $(k + i); if (el && m[k]) el.value = m[k]; });
-      if (files[i]) $('fileOk' + i).textContent = 'Attached: ' + files[i].name;
+      ['name', 'age', 'phone'].forEach(function (k) { var el = $(k + i); if (el && m[k]) el.value = m[k]; });
+      if (m.gender) setR('gender' + i, m.gender);
+      if (files[i] && $('fileOk' + i)) $('fileOk' + i).textContent = 'Attached: ' + files[i].name;
     });
     if (n && !$('name0').value && val('contactName')) { $('name0').value = val('contactName'); $('name0').dataset.auto = '1'; }
-    if (n && !$('phone0').value && val('phone')) { $('phone0').value = val('phone'); $('phone0').dataset.auto = '1'; }
-    keep.slice(0, n).forEach(function (m, i) { if ($('kidBed' + i) && m.kidBed) $('kidBed' + i).value = m.kidBed; });
     for (var j = 0; j < n; j++) wireMember(j);
     fillKidPhones();
     showTab(Math.min(active, Math.max(n - 1, 0)));
     refreshStay();
-    keep.slice(0, n).forEach(function (m, i) { if (m.option) $('option' + i).value = m.option; });
+    keep.slice(0, n).forEach(function (m, i) { if (m.option) setR('option' + i, m.option); });
     updateAmount();
     markTabs(false);
   }
@@ -487,58 +484,49 @@
   function isKidTab(i) { return i >= adults; }
   // Jai, 13 Dec: a child's phone starts as person 1's number; it can be changed.
   function fillKidPhones() {
-    var p = val('phone0') || val('phone');
+    var p = val('phone');
     for (var i = adults; i < count; i++) { var el = $('phone' + i); if (el && (!el.value || el.dataset.auto === '1')) { el.value = p; el.dataset.auto = '1'; } }
   }
-  function wantsBed(i) { return !(isKidTab(i) || isChild(i)) || val('kidBed' + i) === 'Yes'; }
+  // Jai, 19 Dec: a child's tab has one tick row: No (free, with parents) / Cot / Mattress.
+  function wantsBed(i) { return !(isKidTab(i) || isChild(i)) || (!!rv('option' + i) && rv('option' + i) !== 'NO'); }
   function tabName(i) { return i === 0 ? 'Person 1 (you)' : isKidTab(i) ? 'Child ' + (i - adults + 1) : 'Person ' + (i + 1); }
   function memberHtml(i) {
-    var rel = i === 0 ? '' : '<label class="f req" for="relation' + i + '">Relation to person 1 <span class="hi">पहले व्यक्ति से संबंध</span></label>' +
-      '<select id="relation' + i + '"><option value="">Select</option>' + RELS.map(function (r) { return '<option>' + r + '</option>'; }).join('') + '</select>';
-    var kid = isKidTab(i), opt = kid ? ' <span class="help">(optional for children · बच्चों के लिए वैकल्पिक)</span>' : '';
+    var kid = isKidTab(i);
     return '<div class="member" id="m' + i + '" role="tabpanel" aria-labelledby="tab' + i + '">' +
       '<label class="f req" for="name' + i + '">Full name <span class="hi">पूरा नाम</span></label><input id="name' + i + '" type="text"' + (i === 0 ? ' autocomplete="name"' : '') + '>' +
-      '<div class="row"><div><label class="f req" for="age' + i + '">Age <span class="hi">आयु</span></label><input id="age' + i + '" type="number" min="1" max="' + (isKidTab(i) ? (cfg.childAge || 6) : 110) + '"></div>' +
-      '<div><label class="f req" for="gender' + i + '">Gender <span class="hi">लिंग</span></label><select id="gender' + i + '"><option value="">Select</option><option>Male / पुरुष</option><option>Female / महिला</option></select></div></div>' +
+      '<label class="f req" for="age' + i + '">Age <span class="hi">आयु</span></label><input id="age' + i + '" type="number" inputmode="numeric" min="1" max="' + (kid ? (cfg.childAge || 6) : 110) + '" style="max-width:140px">' +
       '<div class="ageerr" id="ageErr' + i + '" role="alert"></div>' +
+      '<div class="f req">Gender <span class="hi">लिंग</span></div><div class="ticks" role="radiogroup">' +
+        '<label><input type="radio" name="gender' + i + '" value="Male / पुरुष">Male <span class="hi">· पुरुष</span></label>' +
+        '<label><input type="radio" name="gender' + i + '" value="Female / महिला">Female <span class="hi">· महिला</span></label></div>' +
       '<div class="ok" id="childNote' + i + '"></div>' +
-      '<label class="f req" for="phone' + i + '">Phone number <span class="hi">फ़ोन नंबर</span></label><input id="phone' + i + '" type="tel" inputmode="numeric" maxlength="10" placeholder="10 digits">' +
-      '<div class="help">' + (i === 0 ? 'Same as the WhatsApp number above. <span class="hi">ऊपर वाला व्हाट्सएप नंबर।</span>' : 'For a child, a parent’s number is fine. <span class="hi">बच्चे के लिए माता-पिता का नंबर।</span>') + '</div><div class="count" id="phoneCount' + i + '"></div>' +
-      rel +
-      (kid ? '<div class="kidbed hidden"><label class="f req" for="kidBed' + i + '">Does this child need their own cot or mattress? <span class="hi">क्या बच्चे को अलग पलंग या गद्दा चाहिए?</span></label>' +
-        '<select id="kidBed' + i + '"><option value="No">No, stays with parents (free) · नहीं, माता-पिता के साथ (निःशुल्क)</option><option value="Yes">Yes, own cot or mattress (charged) · हाँ, अलग पलंग/गद्दा (शुल्क लगेगा)</option></select></div>' : '') +
-      '<div class="sleep"><label class="f req" for="option' + i + '">Cot or mattress <span class="hi">पलंग या गद्दा</span></label><select id="option' + i + '"></select></div>' +
-      '<div class="row"><div><label class="f' + (kid ? '' : ' req') + '" for="idType' + i + '">ID type <span class="hi">पहचान पत्र</span>' + opt + '</label><select id="idType' + i + '"><option value="">Select</option>' +
-      ID_TYPES.map(function (t) { return '<option>' + esc(t) + '</option>'; }).join('') + '</select></div>' +
-      '<div><label class="f' + (kid ? '' : ' req') + '" for="file' + i + '">Photo of the ID <span class="hi">पहचान पत्र की फोटो</span>' + opt + '</label>' +
-      '<div class="camrow"><button type="button" class="btn-cam" id="cam' + i + '">📷 Take photo of the ID now · अभी फोटो लें</button></div>' +
-      '<input id="camIn' + i + '" type="file" accept="image/*" capture="environment" class="hidden">' +
-      '<div class="help">Or choose a photo or PDF already on your phone: · या फ़ोन में पहले से रखी फोटो/PDF चुनें:</div>' +
-      '<input id="file' + i + '" type="file" accept="image/*,application/pdf"><div class="ok" id="fileOk' + i + '"></div></div></div>' +
+      (i === 0 ? '' : '<label class="f" for="phone' + i + '">Phone (optional) <span class="hi">फ़ोन (वैकल्पिक)</span></label><input id="phone' + i + '" type="tel" inputmode="numeric" maxlength="10" placeholder="10 digits"><div class="count" id="phoneCount' + i + '"></div>') +
+      '<div class="sleep"><div class="f req">' + (kid ? 'Own cot or mattress for this child? <span class="hi">बच्चे के लिए अलग पलंग या गद्दा?</span>' : 'Cot or mattress <span class="hi">पलंग या गद्दा</span>') + '</div><div class="ticks" role="radiogroup" id="optBox' + i + '"></div></div>' +
+      (i === 0 ? '<div class="f">Photo ID (optional) <span class="hi">पहचान पत्र (वैकल्पिक)</span></div>' +
+        '<div class="help" style="margin:-2px 0 8px">One ID for the group is enough. You can also show it at the key desk. <span class="hi">पूरे समूह के लिए एक पहचान पत्र काफ़ी है।</span></div>' +
+        '<div class="camrow"><button type="button" class="btn-cam" id="cam0">📷 Take photo · फोटो लें</button></div>' +
+        '<input id="camIn0" type="file" accept="image/*" capture="environment" class="hidden">' +
+        '<input id="file0" type="file" accept="image/*,application/pdf"><div class="ok" id="fileOk0"></div>' : '') +
       '<div style="margin-top:14px;text-align:right"><button type="button" class="btn-next next" data-i="' + i + '">Next person →</button></div>' +
       '</div>';
   }
-
   function wireMember(i) {
     $('tab' + i).addEventListener('click', function () { showTab(i); });
     if (i === 0) $('name0').addEventListener('input', function () { this.dataset.auto = ''; });
-    digitBox($('phone' + i), 10, $('phoneCount' + i));
-    if (i === 0) {
-      $('phone0').addEventListener('input', function () { this.dataset.auto = ''; });
-      $('phone0').addEventListener('change', function () { if (phoneMismatch()) popup(SAME_MSG.replace('{n}', esc(val('phone')))); });
-    }
+    if ($('phone' + i)) digitBox($('phone' + i), 10, $('phoneCount' + i));
     $('age' + i).addEventListener('input', function () { refreshStay(); checkAge(i); });
-    $('option' + i).addEventListener('change', updateAmount);
-    if ($('kidBed' + i)) $('kidBed' + i).addEventListener('change', refreshStay);
+    $('optBox' + i).addEventListener('change', function () { if (isKidTab(i)) refreshStay(); else updateAmount(); markTabs(false); });
     if (isKidTab(i)) $('phone' + i).addEventListener('input', function () { this.dataset.auto = ''; });
-    if (i === 0) $('phone0').addEventListener('input', fillKidPhones);
-    $('file' + i).addEventListener('change', function () { readFile(i, this.files[0]); });
-    // Jai, 16 Dec: take the ID photo straight from the phone camera (opens the camera on phones; a file picker on computers).
-    $('cam' + i).addEventListener('click', function () { $('camIn' + i).click(); });
-    $('camIn' + i).addEventListener('change', function () { if (this.files[0]) { $('file' + i).value = ''; readFile(i, this.files[0]); } this.value = ''; });
+    if (i === 0) {
+      $('file0').addEventListener('change', function () { readFile(0, this.files[0]); });
+      // Jai, 16 Dec: take the ID photo straight from the phone camera (opens the camera on phones; a file picker on computers).
+      $('cam0').addEventListener('click', function () { $('camIn0').click(); });
+      $('camIn0').addEventListener('change', function () { if (this.files[0]) { $('file0').value = ''; readFile(0, this.files[0]); } this.value = ''; });
+    }
     var nx = document.querySelector('#m' + i + ' .next');
     if (nx) { if (i >= count - 1) nx.parentNode.classList.add('hidden'); else nx.addEventListener('click', function () { var ae = checkAge(i); if (ae) { popup(ae); return; } showTab(i + 1); $('tabs').scrollIntoView({ block: 'nearest' }); }); }
-    ['name', 'age', 'gender', 'relation', 'phone', 'idType'].forEach(function (k) { var el = $(k + i); if (el) el.addEventListener('change', function () { markTabs(false); }); });
+    ['name', 'age', 'phone'].forEach(function (k) { var el = $(k + i); if (el) el.addEventListener('change', function () { markTabs(false); }); });
+    $('m' + i).querySelectorAll('input[name=gender' + i + ']').forEach(function (r) { r.addEventListener('change', function () { markTabs(false); }); });
   }
 
   function showTab(i) {
@@ -552,8 +540,8 @@
   function readMembers() {
     var out = [];
     for (var i = 0; i < count; i++) {
-      out.push({ name: val('name' + i), age: val('age' + i), gender: val('gender' + i), relation: val('relation' + i), phone: val('phone' + i),
-        option: val('option' + i), kidBed: val('kidBed' + i), idType: val('idType' + i), file: files[i] ? { name: files[i].name, type: files[i].type, data: files[i].data } : null, thumb: (files[i] && files[i].thumb) || '' });
+      out.push({ name: val('name' + i), age: val('age' + i), gender: rv('gender' + i), relation: '', phone: i === 0 ? val('phone') : val('phone' + i),
+        option: rv('option' + i), idType: '', file: files[i] ? { name: files[i].name, type: files[i].type, data: files[i].data } : null, thumb: (files[i] && files[i].thumb) || '' });
     }
     return out;
   }
@@ -574,14 +562,12 @@
     $('stayNote').textContent = note; $('stayNote').classList.toggle('hidden', !note);
     var opts = sharing ? cfg.options.filter(function (o) { return o.type === 'Sharing' && o.code.split('-')[0] === stay.prop; }) : [];
     for (var i = 0; i < count; i++) {
-      var sel = $('option' + i), old = sel.value;
-      sel.innerHTML = '<option value="">Select</option>' + opts.map(function (o) { return '<option value="' + esc(o.code) + '">' + esc(o.label) + ' · Rs ' + money(o.price) + '</option>'; }).join('');
-      if (opts.some(function (o) { return o.code === old; })) sel.value = old;
-      var kid = isKidTab(i) || isChild(i), kb = $('kidBed' + i), bed = sharing && wantsBed(i);
-      if (kb) kb.parentNode.classList.toggle('hidden', !sharing);
-      sel.parentNode.classList.toggle('hidden', !bed);
-      $('childNote' + i).textContent = kid && !bed && !ageMsg(i) ? 'Child up to ' + cfg.childAge + ' years: stays with the family, no separate cot, no charge. · 6 वर्ष तक: परिवार के साथ, निःशुल्क।' :
-        kid ? 'Own cot or mattress for this child: charged at the same price. · बच्चे के अलग पलंग/गद्दे का शुल्क वही है।' : '';
+      var box = $('optBox' + i), old = rv('option' + i), kidT = isKidTab(i);
+      var list = (kidT ? [{ code: 'NO', label: 'No, with parents (free)', labelHi: 'नहीं, माता-पिता के साथ (निःशुल्क)' }] : []).concat(opts);
+      box.innerHTML = list.map(function (o) { return '<label><input type="radio" name="option' + i + '" value="' + esc(o.code) + '">' + esc(o.label) + (o.price ? ' Rs ' + money(o.price) : '') + ' <span class="hi">· ' + esc(o.labelHi || '') + '</span></label>'; }).join('');
+      if (list.some(function (o) { return o.code === old; })) setR('option' + i, old); else if (kidT) setR('option' + i, 'NO');
+      box.parentNode.classList.toggle('hidden', !sharing);
+      $('childNote' + i).textContent = '';
     }
     updateAmount();
   }
@@ -606,14 +592,13 @@
     if (stay.type !== 'Sharing') { total = stay.amount; parts[stay.label] = 1; if (kids) parts['child (free)'] = kids; }
     else for (var i = 0; i < count; i++) {
       if (!wantsBed(i)) { parts['child (free)'] = (parts['child (free)'] || 0) + 1; continue; }
-      var o = cfg.options.filter(function (x) { return x.code === val('option' + i); })[0];
+      var o = cfg.options.filter(function (x) { return x.code === rv('option' + i); })[0];
       if (!o) { missing++; continue; }
       total += o.price;
       parts[o.label] = (parts[o.label] || 0) + 1;
     }
     $('amt').textContent = money(total);
     $('breakdown').textContent = Object.keys(parts).map(function (k) { return parts[k] + ' × ' + k; }).join(', ') + (missing ? (Object.keys(parts).length ? ' · ' : '') + missing + ' person(s) still to choose' : '');
-    if (!$('paid').dataset.typed) $('paid').placeholder = total || '';
     var note = 'KDY ' + (val('name0') || '').slice(0, 20) + ' x' + count;
     var uri = 'upi://pay?pa=' + encodeURIComponent(cfg.upiId) + '&pn=' + encodeURIComponent(cfg.payee) + (total ? '&am=' + total + '.00' : '') + '&cu=INR&tn=' + encodeURIComponent(note);
     $('upiLink').href = uri;
@@ -656,6 +641,7 @@
   }
   // Payment screenshot (13 Dec, Jai): optional, instead of or with the UTR.
   var payShot = null, payShotBusy = false;
+  document.querySelectorAll('input[name=payVia]').forEach(function (r) { r.addEventListener('change', function () { $('shotWrap').classList.toggle('hidden', rv('payVia') !== 'upload'); }); });
   $('payShot').addEventListener('change', function () {
     var file = this.files[0], ok = $('payShotOk');
     payShot = null; ok.textContent = '';
@@ -691,11 +677,8 @@
     if (!m.name || !m.age || !m.gender) return tabName(i) + ': please fill name, age and gender.';
     if (!(Number(m.age) > 0 && Number(m.age) < 111)) return tabName(i) + ': please check the age.';
     var ae = ageMsg(i); if (ae) return ae;
-    if (digits(m.phone).length !== 10) return tabName(i) + ': phone number must be 10 digits.';
-    if (i > 0 && !m.relation) return tabName(i) + ': please fill the relation.';
-    if (stay && stay.type === 'Sharing' && wantsBed(i) && !m.option) return tabName(i) + ': please choose bed or mattress.';
-    if (!isChild(i) && !m.idType) return tabName(i) + ': please choose the ID type.';
-    if (!isChild(i) && !m.file) return tabName(i) + ': please upload a photo of the ID.';
+    if (m.phone && digits(m.phone).length !== 10) return tabName(i) + ': phone number must be 10 digits.';
+    if (stay && stay.type === 'Sharing' && wantsBed(i) && !m.option) return tabName(i) + ': please choose cot or mattress.';
     return '';
   }
   function markTabs(show) {
@@ -711,20 +694,19 @@
   function digits(s) { return String(s || '').replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, ''); }
 
   function check(d, ms) {
-    var req = ['contactName','phone','city','state','emName','emRel','emPhone'];
-    for (var i = 0; i < req.length; i++) if (!String(d[req[i]] || '').trim()) { $(req[i]).focus(); return 'Please fill all contact fields marked *.'; }
+    var req = ['contactName','phone','city','state','emName','emPhone'];
+    for (var i = 0; i < req.length; i++) if (!String(d[req[i]] || '').trim()) { if (req[i] === 'state') $('stateBox').classList.remove('hidden'); $(req[i]).focus(); return 'Please fill all contact fields marked *.'; }
     if (digits(d.phone).length !== 10) { $('phone').focus(); return 'WhatsApp number must be 10 digits.'; }
     if (digits(d.emPhone).length !== 10) { $('emPhone').focus(); return 'Emergency number must be 10 digits.'; }
     if (d.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) { $('email').focus(); return 'Please enter a valid email, or leave it empty.'; }
     if (!adults) { $('adults').focus(); return 'Please choose how many adults are coming.'; }
     if (!stay) return 'Please choose where you would like to stay.';
     if (stay.type === 'Family' && count < 2) return 'Family rooms are for families of 2 or more.';
-    if (!d.arrival || !d.departure || !d.travel) return 'Please fill arrival, departure and travel.';
     markTabs(true);
     for (var j = 0; j < ms.length; j++) { var e = memberError(ms[j], j); if (e) { showTab(j); $('tabs').scrollIntoView({ block: 'center' }); return e; } }
     if (phoneMismatch()) { showTab(0); popup(SAME_MSG.replace('{n}', esc(val('phone')))); return 'Person 1 phone number must be the same as the WhatsApp number in section 1.'; }
     if (!ms.some(function (m, k) { return !isChild(k); })) return 'At least one person must be above ' + (cfg.childAge || 6) + ' years.';
-    if (priced() && d.utr && !/^\d{12}$/.test(String(d.utr))) { $('utr').focus(); return 'UPI transaction ID must be 12 digits, or leave it empty to pay later.'; }
+    if (priced() && d.payVia === 'upload' && !payShot && !payShotBusy) return 'Please upload the payment screenshot, or choose "Send on WhatsApp". · कृपया स्क्रीनशॉट अपलोड करें।';
     if (payShotBusy) return 'The payment screenshot is still being prepared. Please wait a moment.';
     if (!d.d1) return 'Please tick the declaration box. · कृपया घोषणा वाला बॉक्स टिक करें।';
     return '';
@@ -737,10 +719,10 @@
     var ms = readMembers();
     var msg = check(d, ms);
     if (msg) { err.textContent = msg; return; }
-    d.declare = 'yes'; d.stay = stay.code; d.emName = d.emName.trim() + ', ' + d.emRel; delete d.emRel;
+    d.declare = 'yes'; d.stay = stay.code; d.emName = d.emName.trim();
     d.members = ms.map(function (m, k) { return { name: m.name, age: m.age, gender: m.gender, relation: m.relation, phone: m.phone, option: wantsBed(k) && stay.type === 'Sharing' ? m.option : '', idType: m.idType, file: m.file, thumb: m.thumb }; });
-    if (priced() && payShot) d.payShot = payShot;
-    if (!priced()) { ['paid','utr','payer','payDate'].forEach(function (k) { delete d[k]; }); }
+    if (priced() && payShot && d.payVia === 'upload') d.payShot = payShot;
+    if (!priced()) delete d.payVia;
     d.declAdults = String(adults); d.declKids = String(kids);
     ['adults','kids','d1','d2','d3','d4'].forEach(function (k) { delete d[k]; });
     var b = $('submitBtn'); b.disabled = true; b.textContent = 'Uploading and submitting…';
@@ -749,11 +731,11 @@
       $('done').classList.remove('hidden');
       $('doneId').textContent = r.regId;
       $('doneMsg').innerHTML = r.status === 'Paid, to verify'
-        ? 'Your booking is received. We will verify your payment and send a payment confirmation on WhatsApp' + (r.emailed ? ' and email' : '') + '. Room details come in February 2027, a few days before the program.<br><span class="hi">बुकिंग मिल गई है। भुगतान की जाँच के बाद पुष्टि भेजी जाएगी।</span>'
+        ? (d.payVia === 'whatsapp' ? '<span class="firm"><b>Please send the payment screenshot on WhatsApp' + (cfg.payShotContact ? ' to ' + esc(cfg.payShotContact) : '') + ', with your Form No ' + esc(r.regId) + '.</b><br><span class="hi">भुगतान का स्क्रीनशॉट फ़ॉर्म नंबर के साथ व्हाट्सएप पर भेजें।</span></span>' : '') + 'Your booking is received. We will verify your payment and send a payment confirmation on WhatsApp' + (r.emailed ? ' and email' : '') + '. Room details come in February 2027, a few days before the program.<br><span class="hi">बुकिंग मिल गई है। भुगतान की जाँच के बाद पुष्टि भेजी जाएगी।</span>'
         : r.payUrl
           ? 'Thank you for registering. <span class="hi">पंजीकरण के लिए धन्यवाद।</span>' +
             '<span class="firm"><b>Your booking is NOT confirmed yet. It is confirmed only after payment.</b><br>' +
-            'Please pay using the button below and enter the 12-digit UPI transaction ID. If you pay later, use the same link' + (r.emailed ? ' (it is also in your email)' : '; please save it') + '.<br>' +
+            'Please pay using the button below and send the payment screenshot. If you pay later, use the same link' + (r.emailed ? ' (it is also in your email)' : '; please save it') + '.<br>' +
             '<span class="hi"><b>आपकी बुकिंग अभी पक्की नहीं है। बुकिंग भुगतान के बाद ही पक्की होगी।</b><br>नीचे दिए बटन से भुगतान करें और 12 अंकों का UTR नंबर भरें। बाद में भुगतान करना हो तो इसी लिंक का उपयोग करें।</span></span>'
           : r.status === 'Intent'
             ? 'Thank you for registering. Our accommodation team will call you to confirm the room and the amount.'
