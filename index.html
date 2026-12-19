@@ -444,6 +444,18 @@
     });
   }
   digitBox($('phone'), 10, $('phoneCount'));
+  // Prefill from a personal link: ...#n=<name>&p=<phone> (in the # part, so it is not sent to any server).
+  (function (h) {
+    try {
+      if (!h || h.indexOf('n=') < 0 && h.indexOf('p=') < 0) return;
+      var q = {};
+      h.replace(/^#/, '').split('&').forEach(function (kv) { var i = kv.indexOf('='); if (i > 0) q[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' ')); });
+      var fill = function (id, v) { var el = $(id); if (el && v && !el.value) { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); } };
+      fill('contactName', String(q.n || '').slice(0, 80));
+      fill('phone', String(q.p || ''));
+      if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+    } catch (e) { }
+  })(location.hash);
   digitBox($('emPhone'), 10, $('emPhoneCount'));
   $('phone').addEventListener('input', function () { fillKidPhones(); markTabs(false); });
   function popup(msg, then) {
