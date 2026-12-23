@@ -263,8 +263,11 @@
   // Hosted on GitHub Pages (16 Dec, Jai): the page talks to the Google script in the background as a JSON API.
   var API = 'https://script.google.com/macros/s/AKfycbySzB0b8Q5dp2IllSGpFJ1j4fBbq6uEvWqszw7YmOMp3525XnEtVcjMM7vBmHbMtKpq/exec';
   var live = true;
+  // Team mode (Jai, 23 Dec): a signed-in team member fills the form for a guest, from the team page (?team=1).
+  var team = null, teamMode = /[?&]team=1\b/.test(location.search);
+  if (teamMode) { try { team = JSON.parse(localStorage.getItem('teamT') || 'null'); } catch (e) { } if (!team || !(team.exp > Date.now())) team = null; }
   function api(fn, arg, retry) {
-    var body = JSON.stringify({ app: 'reg', fn: fn, arg: arg === undefined ? null : arg });
+    var body = JSON.stringify(team && fn === 'submitRegistration' ? { app: 'team', fn: 'teamSubmit', args: [team.token, arg] } : { app: 'reg', fn: fn, arg: arg === undefined ? null : arg });
     var send = function () { return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body }).then(function (r) { return r.json(); }); };
     var p = retry ? send().catch(function () { return new Promise(function (r) { setTimeout(r, 900); }).then(send); }) : send();
     return p.then(function (j) {
@@ -340,7 +343,17 @@
     $('loading').classList.add('hidden');
     if (c.helplines) $('help').textContent = c.helplines;
     if (!c.open) { $('closed').classList.remove('hidden'); return; }
+    if (teamMode && !team) { $('closed').innerHTML = 'Please sign in on the <a href="../team/">team page</a> first.'; $('closed').classList.remove('hidden'); return; }
     $('reg').classList.remove('hidden');
+    if (team) {
+      var bar = document.createElement('p'); bar.className = 'card';
+      bar.innerHTML = '<b>Filled by ' + esc(team.name) + ' for a guest.</b> Enter the guest\'s own details, not yours. <a href="../team/">Back to team page</a>';
+      $('reg').parentNode.insertBefore(bar, $('reg'));
+      try {
+        var g = JSON.parse(sessionStorage.getItem('teamGuest') || 'null'); sessionStorage.removeItem('teamGuest');
+        if (g) ['contactName', 'phone'].forEach(function (k) { $(k).value = g[k] || ''; $(k).dispatchEvent(new Event('input', { bubbles: true })); });
+      } catch (e) { }
+    }
     $('upiId').textContent = c.upiId; $('payee').textContent = c.payee;
     if (c.accommodationContact) { $('roomContact').innerHTML = 'Room queries: <b>' + esc(c.accommodationContact) + '</b> <span class="hi">कमरे से जुड़े प्रश्न</span>'; $('roomContact').classList.remove('hidden'); }
     if (c.payShotContact) $('waTo').textContent = ' to ' + c.payShotContact;
