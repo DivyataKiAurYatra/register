@@ -43,6 +43,7 @@
   .opt.off .capnote { color:#b3261e; font-weight:600; }
   .capnote { font-size:13px; color:#555; } .divider{display:flex;align-items:center;gap:10px;margin:14px 0 6px;text-align:center;font-size:14px;font-weight:700;color:#8e3b12} .divider:before,.divider:after{content:'';flex:1;border-top:2px dashed #d9b9a3} .capnote.room { font-size:15px; color:#111; font-weight:700; } .pp{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 8px;background:#f8e6d8;border-radius:10px;padding:4px 12px;margin:6px 0 2px;color:#8e3b12} .pp b{font-size:18px;font-weight:800;white-space:nowrap} .pp i{font-style:normal;font-size:16px;font-weight:700;white-space:nowrap} .pp.n i{flex-basis:100%} .pp .ic{display:flex;gap:3px} .pp svg{width:15px;height:20px;fill:#b4531c} .cat{display:inline-block;border:1.5px solid #b4531c;color:#8e3b12;background:#fff;border-radius:8px;padding:1px 9px;margin:4px 0 0;font-size:14px;font-weight:800} .cat i{font-style:normal;font-weight:700;font-size:13px} .opt.off .cat{border-color:#bbb;color:#999} .opt.off .pp{background:#eee;color:#999} .opt.off .pp svg{fill:#aaa}
   .rate li { font-size:15px; color:#7a3d00; font-weight:600; }
+  .opt > .ol { flex:1; } .ol .top { display:flex; justify-content:space-between; gap:8px; } .ol .cat { margin:6px 6px 0 0; vertical-align:middle; } .ol .pp { vertical-align:middle; } @media (min-width:560px) { .pp.n i { flex-basis:auto; } } .opt .pr { flex:none; text-align:right; padding-left:6px; } .pr .v { display:block; font-size:22px; font-weight:800; color:#8e3b12; line-height:1.15; white-space:nowrap; } .pr .k { display:block; font-size:13px; color:#555; font-weight:600; white-space:nowrap; } .pr .k + .v { margin-top:0; } .pr .v + .k { margin-top:6px; } .opt.off .pr .v { color:#999; } .pp { margin-right:6px; }
   .camrow { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
   .btn-cam { background:#fff; color:var(--accent); border:2px solid var(--accent); font-weight:700; padding:10px 14px; border-radius:8px; font:inherit; font-weight:700; cursor:pointer; }
   .locked { opacity:.45; }
@@ -366,7 +367,7 @@
         var prices = o.map(function (x) { return x.price; });
         var rate = o.map(function (x) { return x.label + ' <span class="hi">' + x.labelHi + '</span>: Rs ' + money(x.price); });
         stays.push({ code: 'SHARE-' + p, type: 'Sharing', prop: p, label: PROPS[p][0] + ': shared room', labelHi: PROPS[p][1] + ': साझा कमरा',
-          rate: rate, note: '',
+          rate: rate, shares: o, note: '',
           price: 'Rs ' + money(Math.min.apply(null, prices)) + (prices.length > 1 ? ' to ' + money(Math.max.apply(null, prices)) : '') + ' per person, 4 days' });
       }
     });
@@ -386,8 +387,8 @@
     $('stays').innerHTML = stays.map(function (s) {
       if (s.divider) return '<div class="divider"><span>For whole room booking, for family or group<br><span class="hi">परिवार या समूह के लिए पूरा कमरा</span></span></div>';
       return '<label class="opt" data-cap="' + (s.cap || 0) + '"><input type="radio" name="stay" value="' + esc(s.code) + '">' +
-        '<span><b>' + esc(s.label) + '</b><br><span class="hi">' + esc(s.labelHi) + '</span>' + catTag(s) + pill(s) +
-        (s.rate ? '<ul class="rate">' + s.rate.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul>' : '') +
+        '<span class="ol"><span class="top"><span><b>' + esc(s.label) + '</b><br><span class="hi">' + esc(s.labelHi) + '</span></span>' + priceCol(s) + '</span>' + catTag(s).replace('<br>', '') + pill(s).replace('<br>', '') +
+        (s.rate && !priceCol(s) ? '<ul class="rate">' + s.rate.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul>' : '') +
         (s.note ? '<br><span class="help">' + esc(s.note) + '</span>' : '') +
         (s.cap ? '<br><span class="capnote' + (s.what ? ' room' : '') + '">' + capNote(s) + '</span>' : '') + '</span></label>';
     }).join('');
@@ -426,6 +427,13 @@
   function catTag(s) {
     var c = CATS[String(s.code || '').replace(/^SHARE-/, '').split('-')[0]];
     return c ? '<br><span class="cat">' + c[0] + ' <i>· ' + c[1] + '</i></span>' : '';
+  }
+  // Jai, 23 Dec: prices on the right of each room card, like the rate card, so the cards are shorter.
+  function priceCol(s) {
+    if (s.shares) return '<span class="pr">' + s.shares.map(function (x) {
+      return '<span class="k">' + esc(x.label) + ' · ' + esc(x.labelHi) + '</span><span class="v">₹' + money(x.price) + '</span>'; }).join('') + '</span>';
+    if (s.amount) return '<span class="pr"><span class="v">₹' + money(s.amount) + '</span><span class="k">full room</span><span class="k">पूरा कमरा</span></span>';
+    return '';
   }
   function pill(s) {
     if (s.type === 'Sharing') return '<br><span class="pp"><span class="ic">' + PERSON + '</span><b>per person</b> <i>प्रति व्यक्ति</i></span>';
