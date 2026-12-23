@@ -41,7 +41,7 @@
   .opt:has(input:checked) { border-color:var(--accent); background:var(--accent-soft); }
   .opt.off { opacity:.45; cursor:not-allowed; }
   .opt.off .capnote { color:#b3261e; font-weight:600; }
-  .capnote { font-size:13px; color:#555; } .divider{display:flex;align-items:center;gap:10px;margin:14px 0 6px;text-align:center;font-size:14px;font-weight:700;color:#8e3b12} .divider:before,.divider:after{content:'';flex:1;border-top:2px dashed #d9b9a3} .capnote.room { font-size:15px; color:#111; font-weight:700; } .pp{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 8px;background:#f8e6d8;border-radius:10px;padding:4px 12px;margin:6px 0 2px;color:#8e3b12} .pp b{font-size:18px;font-weight:800;white-space:nowrap} .pp i{font-style:normal;font-size:16px;font-weight:700;white-space:nowrap} .pp.n i{flex-basis:100%} .pp .ic{display:flex;gap:3px} .pp svg{width:15px;height:20px;fill:#b4531c} .opt.off .pp{background:#eee;color:#999} .opt.off .pp svg{fill:#aaa}
+  .capnote { font-size:13px; color:#555; } .divider{display:flex;align-items:center;gap:10px;margin:14px 0 6px;text-align:center;font-size:14px;font-weight:700;color:#8e3b12} .divider:before,.divider:after{content:'';flex:1;border-top:2px dashed #d9b9a3} .capnote.room { font-size:15px; color:#111; font-weight:700; } .pp{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 8px;background:#f8e6d8;border-radius:10px;padding:4px 12px;margin:6px 0 2px;color:#8e3b12} .pp b{font-size:18px;font-weight:800;white-space:nowrap} .pp i{font-style:normal;font-size:16px;font-weight:700;white-space:nowrap} .pp.n i{flex-basis:100%} .pp .ic{display:flex;gap:3px} .pp svg{width:15px;height:20px;fill:#b4531c} .cat{display:inline-block;border:1.5px solid #b4531c;color:#8e3b12;background:#fff;border-radius:8px;padding:1px 9px;margin:4px 0 0;font-size:14px;font-weight:800} .cat i{font-style:normal;font-weight:700;font-size:13px} .opt.off .cat{border-color:#bbb;color:#999} .opt.off .pp{background:#eee;color:#999} .opt.off .pp svg{fill:#aaa}
   .rate li { font-size:15px; color:#7a3d00; font-weight:600; }
   .camrow { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
   .btn-cam { background:#fff; color:var(--accent); border:2px solid var(--accent); font-weight:700; padding:10px 14px; border-radius:8px; font:inherit; font-weight:700; cursor:pointer; }
@@ -373,7 +373,7 @@
     $('stays').innerHTML = stays.map(function (s) {
       if (s.divider) return '<div class="divider"><span>For whole room booking, for family or group<br><span class="hi">परिवार या समूह के लिए पूरा कमरा</span></span></div>';
       return '<label class="opt" data-cap="' + (s.cap || 0) + '"><input type="radio" name="stay" value="' + esc(s.code) + '">' +
-        '<span><b>' + esc(s.label) + '</b><br><span class="hi">' + esc(s.labelHi) + '</span>' + pill(s) +
+        '<span><b>' + esc(s.label) + '</b><br><span class="hi">' + esc(s.labelHi) + '</span>' + catTag(s) + pill(s) +
         (s.rate ? '<ul class="rate">' + s.rate.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul>' : '') +
         (s.note ? '<br><span class="help">' + esc(s.note) + '</span>' : '') +
         (s.cap ? '<br><span class="capnote' + (s.what ? ' room' : '') + '">' + capNote(s) + '</span>' : '') + '</span></label>';
@@ -408,6 +408,12 @@
     return s;
   }
   var PERSON = '<svg viewBox="0 0 24 32" aria-hidden="true"><circle cx="12" cy="7" r="6.5"/><path d="M1 32V24a9 9 0 0 1 9-9h4a9 9 0 0 1 9 9v8z"/></svg>';
+  // Jai, 23 Dec: room category per property (same as the rate card). Shown on the page only; sheet and allotment are unchanged.
+  var CATS = { KB: ['Super Deluxe', 'सुपर डीलक्स'], JB: ['Deluxe Room', 'डीलक्स कमरा'], SH: ['Standard Room', 'स्टैंडर्ड कमरा'] };
+  function catTag(s) {
+    var c = CATS[String(s.code || '').replace(/^SHARE-/, '').split('-')[0]];
+    return c ? '<br><span class="cat">' + c[0] + ' <i>· ' + c[1] + '</i></span>' : '';
+  }
   function pill(s) {
     if (s.type === 'Sharing') return '<br><span class="pp"><span class="ic">' + PERSON + '</span><b>per person</b> <i>प्रति व्यक्ति</i></span>';
     if (!s.cap) return '';
