@@ -268,7 +268,7 @@
   var team = null, teamMode = /[?&]team=1\b/.test(location.search);
   if (teamMode) { try { team = JSON.parse(localStorage.getItem('teamT') || 'null'); } catch (e) { } if (!team || !(team.exp > Date.now())) team = null; }
   function api(fn, arg, retry) {
-    var body = JSON.stringify(team && fn === 'submitRegistration' ? { app: 'team', fn: 'teamSubmit', args: [team.token, arg] } : { app: 'reg', fn: fn, arg: arg === undefined ? null : arg });
+    var body = JSON.stringify(team && fn === 'submitRegistration' ? { app: 'team', fn: 'teamSubmit', args: [team.token, arg, team.old || ''] } : { app: 'reg', fn: fn, arg: arg === undefined ? null : arg });
     var send = function () { return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body }).then(function (r) { return r.json(); }); };
     var p = retry ? send().catch(function () { return new Promise(function (r) { setTimeout(r, 900); }).then(send); }) : send();
     return p.then(function (j) {
@@ -352,7 +352,8 @@
       $('reg').parentNode.insertBefore(bar, $('reg'));
       try {
         var g = JSON.parse(sessionStorage.getItem('teamGuest') || 'null'); sessionStorage.removeItem('teamGuest');
-        if (g) ['contactName', 'phone'].forEach(function (k) { $(k).value = g[k] || ''; $(k).dispatchEvent(new Event('input', { bubbles: true })); });
+        if (g && g.old) { team.old = g.old; bar.innerHTML += '<br>From the old Google Form: ' + esc(g.info); }
+        if (g) ['contactName', 'phone', 'emPhone'].forEach(function (k) { $(k).value = g[k] || ''; $(k).dispatchEvent(new Event('input', { bubbles: true })); });
       } catch (e) { }
     }
     $('upiId').textContent = c.upiId; $('payee').textContent = c.payee;
