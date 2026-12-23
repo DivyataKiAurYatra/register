@@ -41,7 +41,7 @@
   .opt:has(input:checked) { border-color:var(--accent); background:var(--accent-soft); }
   .opt.off { opacity:.45; cursor:not-allowed; }
   .opt.off .capnote { color:#b3261e; font-weight:600; }
-  .capnote { font-size:13px; color:#555; }
+  .capnote { font-size:13px; color:#555; } .divider{display:flex;align-items:center;gap:10px;margin:14px 0 6px;text-align:center;font-size:14px;font-weight:700;color:#8e3b12} .divider:before,.divider:after{content:'';flex:1;border-top:2px dashed #d9b9a3} .capnote.room { font-size:15px; color:#111; font-weight:700; }
   .rate li { font-size:15px; color:#7a3d00; font-weight:600; }
   .camrow { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
   .btn-cam { background:#fff; color:var(--accent); border:2px solid var(--accent); font-weight:700; padding:10px 14px; border-radius:8px; font:inherit; font-weight:700; cursor:pointer; }
@@ -99,6 +99,7 @@
   .modal .box { background:#fff; border-radius:12px; padding:20px; max-width:420px; width:100%; box-shadow:0 8px 30px rgba(0,0,0,.3); }
   .modal .box p { margin:0 0 14px; }
   footer { font-size:13px; color:var(--muted); text-align:center; padding:0 16px 30px; }
+.ci{background:#fde7d3;border-left:5px solid #b4531c;padding:8px 10px;border-radius:6px;list-style:none;margin-left:-18px;font-size:17px} .ci2{background:#fde7d3;border-left:5px solid #b4531c} .seva{background:#eef7ee;border-left:5px solid #2f7d4f}
 </style>
 </head>
 <body>
@@ -147,6 +148,7 @@
       <div class="lockmsg">🔒 Please fill section 1 (Contact) first. · पहले सेक्शन 1 (संपर्क) भरें।</div>
       <h2>2. Stay <small>ठहरने की व्यवस्था</small></h2>
       <ul class="pts notice" style="margin-top:-4px;padding-left:30px">
+        <li class="ci"><b>Check-in: 11 Feb, 10 AM &nbsp;·&nbsp; Check-out: 14 Feb, 11 AM</b><br><span class="hi">चेक-इन: 11 फ़रवरी, सुबह 10 बजे · चेक-आउट: 14 फ़रवरी, सुबह 11 बजे</span></li>
         <li><b>Prices are for all 4 days, not per night.</b> <span class="hi">शुल्क पूरे 4 दिनों का है, प्रति रात नहीं।</span></li>
         <li>Children 6 and under stay free with their parents. <span class="hi">6 वर्ष तक के बच्चे माता-पिता के साथ निःशुल्क।</span></li>
         <li id="roomContact" class="hidden"></li>
@@ -160,22 +162,16 @@
       <label class="f req">Where would you like to stay? <span class="hi">कहाँ ठहरना चाहेंगे?</span></label>
       <div id="stays" class="opts" role="radiogroup" aria-label="Stay"></div>
       <div id="stayNote" class="notice hidden"></div>
-      <div class="f">Arrival (optional) <span class="hi">आगमन (वैकल्पिक)</span></div>
-      <div class="ticks" role="radiogroup">
-        <label><input type="radio" name="arrival" value="10 Feb, evening">10 Feb evening <span class="hi">· 10 फ़र. शाम</span></label>
-        <label><input type="radio" name="arrival" value="11 Feb, morning">11 Feb morning <span class="hi">· 11 फ़र. सुबह</span></label>
-        <label><input type="radio" name="arrival" value="Later">Later <span class="hi">· बाद में</span></label></div>
-      <div class="f">Departure (optional) <span class="hi">प्रस्थान (वैकल्पिक)</span></div>
-      <div class="ticks" role="radiogroup">
-        <label><input type="radio" name="departure" value="14 Feb, after program">14 Feb after program <span class="hi">· 14 फ़र. कार्यक्रम के बाद</span></label>
-        <label><input type="radio" name="departure" value="14 Feb, evening">14 Feb evening <span class="hi">· 14 फ़र. शाम</span></label>
-        <label><input type="radio" name="departure" value="Earlier">Earlier <span class="hi">· पहले</span></label></div>
+      <div class="notice ci2">🕙 <b>Your room is from 11 Feb, 10 AM to 14 Feb, 11 AM.</b><br>
+        Coming before 11 Feb 10 AM, or staying after 14 Feb 11 AM? To know how to book the extra days, please contact <b>Pooja Kothari ji (7990430090)</b>. She will guide you.<br>
+        <span class="hi">कमरा 11 फ़रवरी सुबह 10 बजे से 14 फ़रवरी सुबह 11 बजे तक है। इससे पहले आना हो या बाद तक रुकना हो, तो अतिरिक्त दिनों की बुकिंग कैसे करें, यह जानने के लिए पूजा कोठारी जी (7990430090) से संपर्क करें। वे आपका मार्गदर्शन करेंगी।</span></div>
       <div class="f">How are you travelling? (optional) <span class="hi">यात्रा का साधन (वैकल्पिक)</span></div>
       <div class="ticks" role="radiogroup">
         <label><input type="radio" name="travel" value="Own car">Own car <span class="hi">· अपनी कार</span></label>
         <label><input type="radio" name="travel" value="Taxi / Cab">Taxi <span class="hi">· टैक्सी</span></label>
         <label><input type="radio" name="travel" value="Bus">Bus <span class="hi">· बस</span></label>
-        <label><input type="radio" name="travel" value="Train to Ringas">Train <span class="hi">· ट्रेन</span></label></div>
+        <label><input type="radio" name="travel" value="Train to Ringas">Train <span class="hi">· ट्रेन</span></label>
+        <label><input type="radio" name="travel" value="Flight to Jaipur">Flight to Jaipur <span class="hi">· जयपुर तक हवाई जहाज़</span></label></div>
     </section>
 
     <section class="card hidden" id="peopleSection">
@@ -210,7 +206,7 @@
         <label><input type="radio" name="payVia" value="upload">Upload here <span class="hi">· यहाँ अपलोड करें</span></label>
         <label><input type="radio" name="payVia" value="whatsapp"><span>Send on WhatsApp<span id="waTo"></span> <span class="hi">· व्हाट्सएप पर भेजूँगा</span></span></label></div>
       <div id="shotWrap" class="hidden" style="margin-top:10px"><input id="payShot" type="file" accept="image/*,application/pdf"><div class="ok" id="payShotOk"></div></div>
-      <p class="help">Non-refundable and non-transferable. <span class="hi">न वापस होगा, न किसी और के नाम।</span></p>
+      <p class="notice seva">🙏 If for any reason you are unable to attend, your contribution will be lovingly offered as <b>Anna Prasadam seva</b> for fellow meditators, instead of a refund.<br><span class="hi">यदि किसी कारणवश आप न आ सकें, तो आपकी सहयोग राशि वापसी के स्थान पर साधकों की अन्न प्रसादम सेवा में सप्रेम अर्पित की जाएगी।</span></p>
     </section>
 
     <section class="card" id="sDecl">
@@ -252,9 +248,9 @@
       { code:'KB-MAT', label:'Mattress', labelHi:'गद्दा', type:'Sharing', price:3300, property:'Khatu Bagh' },
       { code:'JB-BED', label:'Cot', labelHi:'पलंग', type:'Sharing', price:3300, property:'Jangid Bhavan' },
       { code:'JB-MAT', label:'Mattress', labelHi:'गद्दा', type:'Sharing', price:2200, property:'Jangid Bhavan' },
-      { code:'SH-DBL', label:'Sanvariya Hotel: 2-cot room', labelHi:'सांवरिया होटल: 2 पलंग का कमरा', type:'Family', price:7000, cap:2, note:'Families and groups · whole room · children up to 6 stay free with parents' },
-      { code:'SH-TRP', label:'Sanvariya Hotel: 3-cot room', labelHi:'सांवरिया होटल: 3 पलंग का कमरा', type:'Family', price:10000, cap:3, note:'Families and groups · whole room · children up to 6 stay free with parents' },
-      { code:'SH-FOUR', label:'Sanvariya Hotel: 4-cot room', labelHi:'सांवरिया होटल: 4 पलंग का कमरा', type:'Family', price:14000, cap:4, note:'Families and groups · whole room · children up to 6 stay free with parents' },
+      { code:'SH-DBL', label:'Sanvariya Hotel: 2-cot room', labelHi:'सांवरिया होटल: 2 पलंग का कमरा', type:'Family', price:6000, cap:2, note:'Families and groups · whole room · children up to 6 stay free with parents' },
+      { code:'SH-TRP', label:'Sanvariya Hotel: 3-cot room', labelHi:'सांवरिया होटल: 3 पलंग का कमरा', type:'Family', price:9000, cap:3, note:'Families and groups · whole room · children up to 6 stay free with parents' },
+      { code:'SH-FOUR', label:'Sanvariya Hotel: 4-cot room', labelHi:'सांवरिया होटल: 4 पलंग का कमरा', type:'Family', price:11000, cap:4, note:'Families and groups · whole room · children up to 6 stay free with parents' },
     ], childAge: 6
   };
   // Jai, 16 Dec: Jangid Bhavan (cheaper) first.
@@ -349,8 +345,10 @@
     if (c.accommodationContact) { $('roomContact').innerHTML = 'Room queries: <b>' + esc(c.accommodationContact) + '</b> <span class="hi">कमरे से जुड़े प्रश्न</span>'; $('roomContact').classList.remove('hidden'); }
     if (c.payShotContact) $('waTo').textContent = ' to ' + c.payShotContact;
     // Jai, 16 Dec: grouped by property (Jangid Bhavan, Khatu Bagh, Sanvariya); every property shows bed and mattress prices per person for 4 days.
+    // Jai, 23 Dec: all shared rooms first (Jangid, then Khatu Bagh; mattress before cot), a partition line, then whole rooms (Jangid, Sanvariya, Khatu Bagh, low to high).
     PROP_ORDER.forEach(function (p) {
       var o = PROPS[p] ? c.options.filter(function (x) { return x.type === 'Sharing' && x.code.split('-')[0] === p; }) : [];
+      o.sort(function (x, y) { return x.price - y.price; });
       if (o.length) {
         var prices = o.map(function (x) { return x.price; });
         var rate = o.map(function (x) { return x.label + ' <span class="hi">' + x.labelHi + '</span>: Rs ' + money(x.price) + ' per person'; });
@@ -358,10 +356,13 @@
           rate: rate, note: '',
           price: 'Rs ' + money(Math.min.apply(null, prices)) + (prices.length > 1 ? ' to ' + money(Math.max.apply(null, prices)) : '') + ' per person, 4 days' });
       }
-      c.options.forEach(function (o) {
-        if (o.type === 'Sharing' || o.type === 'None' || o.code.split('-')[0] !== p) return;
-        stays.push({ code: o.code, type: o.type, label: o.label, labelHi: o.labelHi, note: '', cap: o.cap || 0, amount: o.price || 0,
-          rate: [o.price ? 'Rs ' + money(o.price) + ' for the room <span class="hi">पूरे कमरे का</span>' : 'Price on call'] });
+    });
+    stays.push({ divider: true });
+    ['JB', 'SH', 'KB'].forEach(function (p) {
+      c.options.filter(function (o) { return o.type !== 'Sharing' && o.type !== 'None' && o.code.split('-')[0] === p; })
+        .sort(function (x, y) { return (x.price || 0) - (y.price || 0); }).forEach(function (o) {
+        stays.push(roomHead({ code: o.code, type: o.type, label: o.label, labelHi: o.labelHi, note: '', cap: o.cap || 0, amount: o.price || 0,
+          rate: [o.price ? 'Rs ' + money(o.price) + ' for the room <span class="hi">पूरे कमरे का</span>' : 'Price on call'] }));
       });
     });
     c.options.forEach(function (o) {   // any other property added later in Options
@@ -370,11 +371,12 @@
         rate: [o.price ? 'Rs ' + money(o.price) + ' for the room' : 'Price on call'] });
     });
     $('stays').innerHTML = stays.map(function (s) {
+      if (s.divider) return '<div class="divider"><span>For whole room booking, for family or group<br><span class="hi">परिवार या समूह के लिए पूरा कमरा</span></span></div>';
       return '<label class="opt" data-cap="' + (s.cap || 0) + '"><input type="radio" name="stay" value="' + esc(s.code) + '">' +
         '<span><b>' + esc(s.label) + '</b><br><span class="hi">' + esc(s.labelHi) + '</span>' +
         (s.rate ? '<ul class="rate">' + s.rate.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul>' : '') +
         (s.note ? '<br><span class="help">' + esc(s.note) + '</span>' : '') +
-        (s.cap ? '<br><span class="capnote">' + capNote(s) + '</span>' : '') + '</span></label>';
+        (s.cap ? '<br><span class="capnote' + (s.what ? ' room' : '') + '">' + capNote(s) + '</span>' : '') + '</span></label>';
     }).join('');
     document.querySelectorAll('input[name=stay]').forEach(function (r) { r.addEventListener('change', onStay); });
     adults = Number(val('adults')) || 0; fitStays(); gate();
@@ -391,14 +393,27 @@
     fitStays();
     setCount(adults ? adults + kids : 0);
   }
-  // Jai, 16 Dec: Sanvariya shows only the number of people; whole rooms take up to their limit.
+  // Jai, 23 Dec: every whole-room heading says how many people; the cots and mattresses go in the small line.
+  function roomHead(s) {
+    if (!s.cap) return s;
+    var m = /\(([^)]*)\)\s*$/.exec(s.label), mh = /\(([^)]*)\)\s*$/.exec(s.labelHi || '');
+    var cots = /(\d+)-cot/.exec(s.label);
+    s.what = m ? m[1] : cots ? cots[1] + ' cots' : '';
+    s.whatHi = mh ? mh[1] : cots ? cots[1] + ' पलंग' : '';
+    var place = s.label.split(':')[0], placeHi = (s.labelHi || '').split(':')[0];
+    var whole = s.type === 'Whole room';
+    s.label = place + ': ' + (whole ? 'whole room' : 'room') + ' for ' + s.cap + ' people';
+    s.labelHi = placeHi + ': ' + s.cap + ' लोगों के लिए ' + (whole ? 'पूरा कमरा' : 'कमरा');
+    return s;
+  }
   function capNote(s) {
+    if (s.what) return s.what + (s.whatHi ? ' · ' + s.whatHi : '');
     if (s.type === 'Whole room') return 'For up to ' + s.cap + ' people aged 7 and above · 7 वर्ष और उससे ऊपर के ' + s.cap + ' लोगों तक';
     return 'For ' + s.cap + ' people · ' + s.cap + ' लोगों के लिए';
   }
   function fitStays() {
     var labels = document.querySelectorAll('#stays .opt');
-    stays.forEach(function (s, i) {
+    stays.filter(function (s) { return !s.divider; }).forEach(function (s, i) {
       var l = labels[i]; if (!l) return;
       var cap = Number(s.cap) || 0, fits = !cap || (s.type === 'Whole room' ? adults <= cap : adults === cap), inp = l.querySelector('input');
       l.classList.toggle('off', !fits);
