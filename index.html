@@ -41,7 +41,7 @@
   .opt:has(input:checked) { border-color:var(--accent); background:var(--accent-soft); }
   .opt.off { opacity:.45; cursor:not-allowed; }
   .opt.off .capnote { color:#b3261e; font-weight:600; }
-  .capnote { font-size:13px; color:#555; } .divider{display:flex;align-items:center;gap:10px;margin:14px 0 6px;text-align:center;font-size:14px;font-weight:700;color:#8e3b12} .divider:before,.divider:after{content:'';flex:1;border-top:2px dashed #d9b9a3} .capnote.room { font-size:15px; color:#111; font-weight:700; }
+  .capnote { font-size:13px; color:#555; } .divider{display:flex;align-items:center;gap:10px;margin:14px 0 6px;text-align:center;font-size:14px;font-weight:700;color:#8e3b12} .divider:before,.divider:after{content:'';flex:1;border-top:2px dashed #d9b9a3} .capnote.room { font-size:15px; color:#111; font-weight:700; } .pp{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 8px;background:#f8e6d8;border-radius:10px;padding:4px 12px;margin:6px 0 2px;color:#8e3b12} .pp b{font-size:18px;font-weight:800;white-space:nowrap} .pp i{font-style:normal;font-size:16px;font-weight:700;white-space:nowrap} .pp.n i{flex-basis:100%} .pp .ic{display:flex;gap:3px} .pp svg{width:15px;height:20px;fill:#b4531c} .opt.off .pp{background:#eee;color:#999} .opt.off .pp svg{fill:#aaa}
   .rate li { font-size:15px; color:#7a3d00; font-weight:600; }
   .camrow { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
   .btn-cam { background:#fff; color:var(--accent); border:2px solid var(--accent); font-weight:700; padding:10px 14px; border-radius:8px; font:inherit; font-weight:700; cursor:pointer; }
@@ -351,7 +351,7 @@
       o.sort(function (x, y) { return x.price - y.price; });
       if (o.length) {
         var prices = o.map(function (x) { return x.price; });
-        var rate = o.map(function (x) { return x.label + ' <span class="hi">' + x.labelHi + '</span>: Rs ' + money(x.price) + ' per person'; });
+        var rate = o.map(function (x) { return x.label + ' <span class="hi">' + x.labelHi + '</span>: Rs ' + money(x.price); });
         stays.push({ code: 'SHARE-' + p, type: 'Sharing', prop: p, label: PROPS[p][0] + ': shared room', labelHi: PROPS[p][1] + ': साझा कमरा',
           rate: rate, note: '',
           price: 'Rs ' + money(Math.min.apply(null, prices)) + (prices.length > 1 ? ' to ' + money(Math.max.apply(null, prices)) : '') + ' per person, 4 days' });
@@ -373,7 +373,7 @@
     $('stays').innerHTML = stays.map(function (s) {
       if (s.divider) return '<div class="divider"><span>For whole room booking, for family or group<br><span class="hi">परिवार या समूह के लिए पूरा कमरा</span></span></div>';
       return '<label class="opt" data-cap="' + (s.cap || 0) + '"><input type="radio" name="stay" value="' + esc(s.code) + '">' +
-        '<span><b>' + esc(s.label) + '</b><br><span class="hi">' + esc(s.labelHi) + '</span>' +
+        '<span><b>' + esc(s.label) + '</b><br><span class="hi">' + esc(s.labelHi) + '</span>' + pill(s) +
         (s.rate ? '<ul class="rate">' + s.rate.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul>' : '') +
         (s.note ? '<br><span class="help">' + esc(s.note) + '</span>' : '') +
         (s.cap ? '<br><span class="capnote' + (s.what ? ' room' : '') + '">' + capNote(s) + '</span>' : '') + '</span></label>';
@@ -402,9 +402,16 @@
     s.whatHi = mh ? mh[1] : cots ? cots[1] + ' पलंग' : '';
     var place = s.label.split(':')[0], placeHi = (s.labelHi || '').split(':')[0];
     var whole = s.type === 'Whole room';
-    s.label = place + ': ' + (whole ? 'whole room' : 'room') + ' for ' + s.cap + ' people';
-    s.labelHi = placeHi + ': ' + s.cap + ' लोगों के लिए ' + (whole ? 'पूरा कमरा' : 'कमरा');
+    s.sumLabel = place + ': whole room for ' + s.cap + ' people';
+    s.label = place + ': whole room';   // Jai, 23 Dec: the number of people shows in the pill with person icons
+    s.labelHi = placeHi + ': पूरा कमरा';
     return s;
+  }
+  var PERSON = '<svg viewBox="0 0 24 32" aria-hidden="true"><circle cx="12" cy="7" r="6.5"/><path d="M1 32V24a9 9 0 0 1 9-9h4a9 9 0 0 1 9 9v8z"/></svg>';
+  function pill(s) {
+    if (s.type === 'Sharing') return '<br><span class="pp"><span class="ic">' + PERSON + '</span><b>per person</b> <i>प्रति व्यक्ति</i></span>';
+    if (!s.cap) return '';
+    return '<br><span class="pp n"><span class="ic">' + new Array(s.cap + 1).join(PERSON) + '</span><b>for ' + s.cap + ' people</b> <i>' + s.cap + ' लोगों के लिए</i></span>';
   }
   function capNote(s) {
     if (s.what) return s.what + (s.whatHi ? ' · ' + s.whatHi : '');
@@ -616,7 +623,7 @@
   function updateAmount() {
     if (!priced()) return;
     var total = 0, parts = {}, missing = 0;
-    if (stay.type !== 'Sharing') { total = stay.amount; parts[stay.label] = 1; if (kids) parts['child (free)'] = kids; }
+    if (stay.type !== 'Sharing') { total = stay.amount; parts[stay.sumLabel || stay.label] = 1; if (kids) parts['child (free)'] = kids; }
     else for (var i = 0; i < count; i++) {
       if (!wantsBed(i)) { parts['child (free)'] = (parts['child (free)'] || 0) + 1; continue; }
       var o = cfg.options.filter(function (x) { return x.code === rv('option' + i); })[0];
