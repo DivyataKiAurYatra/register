@@ -356,7 +356,15 @@
     $('reg').classList.remove('hidden');
     if (team) {
       var bar = document.createElement('p'); bar.className = 'card';
-      bar.innerHTML = '<b>Filled by ' + esc(team.name) + ' for a guest.</b> Enter the guest\'s own details, not yours. <a href="../team/">Back to team page</a>';
+      bar.innerHTML = '<b>Filled by ' + esc(team.name) + ' for a guest.</b> Enter the guest\'s own details, not yours.';
+      // Top menu (Jai, 25 Dec): stays in view while scrolling. Asks first if something was typed.
+      var top = document.createElement('nav'), typed = false;
+      top.style.cssText = 'position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #cdbfb3;box-shadow:0 1px 3px rgba(0,0,0,.12);padding:6px 16px';
+      top.innerHTML = '<a id="teamTop" href="../team/" style="display:inline-block;border:1px solid #b4531c;color:#b4531c;border-radius:8px;padding:9px 14px;font-weight:600;text-decoration:none">‹ Back to team page</a>';
+      document.body.insertBefore(top, document.querySelector('header').nextSibling);
+      document.documentElement.style.scrollPaddingTop = '72px';
+      $('reg').addEventListener('input', function (e) { if (e.isTrusted) typed = true; });
+      $('teamTop').onclick = function (e) { if (typed && !$('reg').classList.contains('hidden') && !confirm('Go back? What you typed in this form will be lost.')) e.preventDefault(); };
       $('reg').parentNode.insertBefore(bar, $('reg'));
       try {
         var g = JSON.parse(sessionStorage.getItem('teamGuest') || 'null'); sessionStorage.removeItem('teamGuest');
