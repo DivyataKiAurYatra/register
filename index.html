@@ -229,6 +229,11 @@
     <p id="doneMsg"></p>
     <p id="donePay" class="hidden"><a id="payLink" class="btn btn-main" style="display:inline-block;width:auto;text-decoration:none">Pay now · अभी भुगतान करें</a></p>
     <p class="help" id="doneHelp">Please save this Form No.</p>
+    <div id="annaBox" class="hidden" style="text-align:center;margin-top:16px">
+      <div style="font-size:17px;font-weight:700;color:#8e3b12">अन्न प्रसादम सेवा · Annaprasadam Seva</div>
+      <div class="help" style="margin:4px 0 8px">Voluntary, separate from the room payment. · स्वैच्छिक, कमरे के भुगतान से अलग।</div>
+      <img id="annaImg" alt="Annaprasadam Seva flyer with UPI QR and bank details" style="width:100%;max-width:560px;height:auto;border-radius:8px">
+    </div>
   </section>
 
   <section class="card flyer hidden" id="flyerBox">
@@ -794,6 +799,7 @@
     call('submitRegistration', d).then(function (r) {
       f.classList.add('hidden');
       $('done').classList.remove('hidden');
+      call('getAnnaFlyer', {}).then(function (u) { if (u && typeof u === 'string') { $('annaImg').src = u; $('annaBox').classList.remove('hidden'); } }, function () { });   // Jai, 25 Dec
       $('doneId').textContent = r.regId;
       $('doneMsg').innerHTML = r.status === 'Paid, to verify'
         ? (d.payVia === 'whatsapp' ? '<span class="firm"><b>Please send the payment screenshot on WhatsApp' + (cfg.payShotContact ? ' to ' + esc(cfg.payShotContact) : '') + ', with your Form No ' + esc(r.regId) + '.</b><br><span class="hi">भुगतान का स्क्रीनशॉट फ़ॉर्म नंबर के साथ व्हाट्सएप पर भेजें।</span></span>' : '') + 'Your booking is received. We will verify your payment and send a payment confirmation on WhatsApp' + (r.emailed ? ' and email' : '') + '. Room details come in February 2027, a few days before the program.<br><span class="hi">बुकिंग मिल गई है। भुगतान की जाँच के बाद पुष्टि भेजी जाएगी।</span>'
