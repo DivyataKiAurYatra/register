@@ -822,7 +822,7 @@
       if (r.payUrl) { $('payLink').href = r.payUrl; $('donePay').classList.remove('hidden'); }
       $('doneHelp').textContent = 'Please save this Form No.' + (r.emailed ? ' A copy has been emailed to you.' : '');
       if (team) {   // the team page then opens with this guest's ready WhatsApp message (payment link)
-        var pays = r.payUrl && team.access !== 'old';
+        var pays = r.payUrl && !/^old/.test(team.access);
         if (pays) try { sessionStorage.setItem('teamDone', r.regId); } catch (e) { }
         $('doneHelp').insertAdjacentHTML('afterend', '<p><a class="btn" style="display:block;text-align:center;background:#2f7d4f;color:#fff;padding:12px;border-radius:8px;text-decoration:none;font-weight:600" id="teamBack" href="../team/">' + (pays ? 'Send WhatsApp to the guest' : 'Back to team page') + '</a></p>');
       }
