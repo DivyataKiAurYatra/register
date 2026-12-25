@@ -344,6 +344,9 @@
     $('loading').classList.add('hidden');
     if (c.helplines) $('help').textContent = c.helplines;
     if (!c.open) { $('closed').classList.remove('hidden'); return; }
+    // Access to the old Google Form guests only: the form opens from that guest's page (the script refuses anything else).
+    var tg = null; if (team) try { tg = JSON.parse(sessionStorage.getItem('teamGuest') || 'null'); } catch (e) { }
+    if (team && team.access === 'old' && !(tg && tg.old)) { $('closed').innerHTML = 'Please open the guest on the <a href="../team/">team page</a> and tap "Fill form for guest".'; $('closed').classList.remove('hidden'); return; }
     if (teamMode && !team) { $('closed').innerHTML = 'Please sign in on the <a href="../team/">team page</a> first.'; $('closed').classList.remove('hidden'); return; }
     $('reg').classList.remove('hidden');
     if (team) {
@@ -805,8 +808,9 @@
       if (r.payUrl) { $('payLink').href = r.payUrl; $('donePay').classList.remove('hidden'); }
       $('doneHelp').textContent = 'Please save this Form No.' + (r.emailed ? ' A copy has been emailed to you.' : '');
       if (team) {   // the team page then opens with this guest's ready WhatsApp message (payment link)
-        if (r.payUrl) try { sessionStorage.setItem('teamDone', r.regId); } catch (e) { }
-        $('doneHelp').insertAdjacentHTML('afterend', '<p><a class="btn" style="display:block;text-align:center;background:#2f7d4f;color:#fff;padding:12px;border-radius:8px;text-decoration:none;font-weight:600" id="teamBack" href="../team/">' + (r.payUrl ? 'Send WhatsApp to the guest' : 'Back to team page') + '</a></p>');
+        var pays = r.payUrl && team.access !== 'old';
+        if (pays) try { sessionStorage.setItem('teamDone', r.regId); } catch (e) { }
+        $('doneHelp').insertAdjacentHTML('afterend', '<p><a class="btn" style="display:block;text-align:center;background:#2f7d4f;color:#fff;padding:12px;border-radius:8px;text-decoration:none;font-weight:600" id="teamBack" href="../team/">' + (pays ? 'Send WhatsApp to the guest' : 'Back to team page') + '</a></p>');
       }
       window.scrollTo(0, 0);
     }).catch(function (e) {
