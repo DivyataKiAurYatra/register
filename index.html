@@ -272,8 +272,11 @@
   // Team mode (Jai, 23 Dec): a signed-in team member fills the form for a guest, from the team page (?team=1).
   var team = null, teamMode = /[?&]team=1\b/.test(location.search);
   if (teamMode) { try { team = JSON.parse(localStorage.getItem('teamT') || 'null'); } catch (e) { } if (!team || !(team.exp > Date.now())) team = null; }
+  // Admin Form (Jai, 26 Dec), opened from the team page: other rooms, which the script gives only to logins with this right.
+  var admin = null;
+  if (team && /[?&]admin=1\b/.test(location.search)) try { admin = JSON.parse(sessionStorage.getItem('teamAdmin') || 'null') || {}; } catch (e) { admin = {}; }
   function api(fn, arg, retry) {
-    var body = JSON.stringify(team && fn === 'submitRegistration' ? { app: 'team', fn: 'teamSubmit', args: [team.token, arg, team.old || ''] } : { app: 'reg', fn: fn, arg: arg === undefined ? null : arg });
+    var body = JSON.stringify(admin && fn === 'submitRegistration' ? { app: 'team', fn: 'teamAdminSubmit', args: [team.token, arg, { close: admin.close || [] }] } : fn === 'teamAdmin' ? { app: 'team', fn: fn, args: [team.token] } : team && fn === 'submitRegistration' ? { app: 'team', fn: 'teamSubmit', args: [team.token, arg, team.old || ''] } : { app: 'reg', fn: fn, arg: arg === undefined ? null : arg });
     var send = function () { return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body }).then(function (r) { return r.json(); }); };
     var p = retry ? send().catch(function () { return new Promise(function (r) { setTimeout(r, 900); }).then(send); }) : send();
     return p.then(function (j) {
@@ -345,18 +348,23 @@
   }, function () { });
 
   call('getConfig').then(function (c) {
+    if (!admin) return c;
+    return call('teamAdmin').then(function (a) { c.options = a.options; return c; });
+  }).then(function (c) {
     cfg = c;
     $('loading').classList.add('hidden');
     if (c.helplines) $('help').textContent = c.helplines;
     if (!c.open) { $('closed').classList.remove('hidden'); return; }
     // Access to the old Google Form guests only: the form opens from that guest's page (the script refuses anything else).
     var tg = null; if (team) try { tg = JSON.parse(sessionStorage.getItem('teamGuest') || 'null'); } catch (e) { }
-    if (team && team.access === 'old' && !(tg && tg.old)) { $('closed').innerHTML = 'Please open the guest on the <a href="../team/">team page</a> and tap "Fill form for guest".'; $('closed').classList.remove('hidden'); return; }
+    if (admin && !admin.phone) { $('closed').innerHTML = 'Please open this form with the button "Admin Form" on the <a href="../team/">team page</a>.'; $('closed').classList.remove('hidden'); return; }
+    if (team && !admin && team.access === 'old' && !(tg && tg.old)) { $('closed').innerHTML = 'Please open the guest on the <a href="../team/">team page</a> and tap "Fill form for guest".'; $('closed').classList.remove('hidden'); return; }
     if (teamMode && !team) { $('closed').innerHTML = 'Please sign in on the <a href="../team/">team page</a> first.'; $('closed').classList.remove('hidden'); return; }
     $('reg').classList.remove('hidden');
     if (team) {
       var bar = document.createElement('p'); bar.className = 'card';
       bar.innerHTML = '<b>Filled by ' + esc(team.name) + ' for a guest.</b> Enter the guest\'s own details, not yours.';
+      if (admin) { bar.innerHTML = '<b>Admin Form, filled by ' + esc(team.name) + '.</b> Enter the admin\'s own details, not yours.' + (admin.close && admin.close.length ? '<br>When this form is saved, ' + esc(admin.close.join(', ')) + ' is closed.' : ''); document.title = 'Admin Form'; adminPart(); }
       // Top menu (Jai, 25 Dec): stays in view while scrolling. Asks first if something was typed.
       var top = document.createElement('nav'), typed = false;
       top.style.cssText = 'position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #cdbfb3;box-shadow:0 1px 3px rgba(0,0,0,.12);padding:6px 16px';
@@ -367,7 +375,7 @@
       $('teamTop').onclick = function (e) { if (typed && !$('reg').classList.contains('hidden') && !confirm('Go back? What you typed in this form will be lost.')) e.preventDefault(); };
       $('reg').parentNode.insertBefore(bar, $('reg'));
       try {
-        var g = JSON.parse(sessionStorage.getItem('teamGuest') || 'null'); sessionStorage.removeItem('teamGuest');
+        var g = admin || JSON.parse(sessionStorage.getItem('teamGuest') || 'null'); if (!admin) sessionStorage.removeItem('teamGuest');
         if (g && g.old) { team.old = g.old; bar.innerHTML += '<br>From the old Google Form: ' + esc(g.info); }
         if (g) ['contactName', 'phone', 'emPhone'].forEach(function (k) { $(k).value = g[k] || ''; $(k).dispatchEvent(new Event('input', { bubbles: true })); });
       } catch (e) { }
@@ -388,7 +396,7 @@
           price: 'Rs ' + money(Math.min.apply(null, prices)) + (prices.length > 1 ? ' to ' + money(Math.max.apply(null, prices)) : '') + ' per person, 4 days' });
       }
     });
-    stays.push({ divider: true });
+    if (!admin) stays.push({ divider: true });
     ['JB', 'SH', 'KB'].forEach(function (p) {
       c.options.filter(function (o) { return o.type !== 'Sharing' && o.type !== 'None' && o.code.split('-')[0] === p; })
         .sort(function (x, y) { return (x.price || 0) - (y.price || 0); }).forEach(function (o) {
@@ -413,6 +421,16 @@
     adults = Number(val('adults')) || 0; fitStays(); gate();
   }).catch(function (e) { $('loading').textContent = 'Could not load the form. Please refresh. (' + (e.message || e) + ')'; });
 
+  // Admin Form: first ask if this admin pays. Not decided = nothing about money is shown, asked or sent.
+  function adminPart() {
+    var ps = $('paySection'), body = document.createElement('div'), q = document.createElement('div');
+    [].slice.call(ps.children, 2).forEach(function (el) { body.appendChild(el); });
+    q.innerHTML = '<div class="f">Will this admin pay? * <span class="hi">क्या ये भुगतान करेंगे?</span></div><div class="ticks" role="radiogroup"><label><input type="radio" name="adminPay" value="yes">Yes, they will pay <span class="hi">· हाँ</span></label>' +
+      '<label><input type="radio" name="adminPay" value="later">Not decided yet <span class="hi">· अभी तय नहीं</span></label></div><p class="help" id="adminLater">If they will not pay, choose "Not decided yet" and then mark it in Check payments.</p>';
+    if (admin.moved) q.insertAdjacentHTML('beforeend', '<p class="notice">The payment of ' + esc(admin.close.join(', ')) + ' moves to this form when it is saved. Please do not pay again here.</p>');
+    body.className = 'hidden'; ps.appendChild(q); ps.appendChild(body);
+    q.addEventListener('change', function () { body.classList.toggle('hidden', !!admin.moved || rv('adminPay') !== 'yes'); });
+  }
   // Jai, 13 Dec: adults and children are counted separately; at most one child (up to 6) per adult.
   function onCounts() {
     adults = Number(val('adults')) || 0;
@@ -784,6 +802,8 @@
     for (var j = 0; j < ms.length; j++) { var e = memberError(ms[j], j); if (e) { showTab(j); $('tabs').scrollIntoView({ block: 'center' }); return e; } }
     if (phoneMismatch()) { showTab(0); popup(SAME_MSG.replace('{n}', esc(val('phone')))); return 'Person 1 phone number must be the same as the WhatsApp number in section 1.'; }
     if (!ms.some(function (m, k) { return !isChild(k); })) return 'At least one person must be above ' + (cfg.childAge || 6) + ' years.';
+    if (admin && !d.adminPay) return 'Please choose if this admin will pay.';
+    if (admin && d.adminPay !== 'yes') { payShot = null; delete d.payVia; }
     if (priced() && d.payVia === 'upload' && !payShot && !payShotBusy) return 'Please upload the payment screenshot, or choose "Send on WhatsApp". · कृपया स्क्रीनशॉट अपलोड करें।';
     if (payShotBusy) return 'The payment screenshot is still being prepared. Please wait a moment.';
     if (!d.d1) return 'Please tick the declaration box. · कृपया घोषणा वाला बॉक्स टिक करें।';
@@ -817,12 +837,17 @@
             'Please pay using the button below and send the payment screenshot. If you pay later, use the same link' + (r.emailed ? ' (it is also in your email)' : '; please save it') + '.<br>' +
             '<span class="hi"><b>आपकी बुकिंग अभी पक्की नहीं है। बुकिंग भुगतान के बाद ही पक्की होगी।</b><br>नीचे दिए बटन से भुगतान करें और 12 अंकों का UTR नंबर भरें। बाद में भुगतान करना हो तो इसी लिंक का उपयोग करें।</span></span>'
           : r.status === 'Intent'
-            ? 'Thank you for registering. Our accommodation team will call you to confirm the room and the amount.'
+            ? admin ? (r.moved ? 'Admin form saved. The payment of the old form is now on this form.' : 'Admin form saved. Payment is not decided yet, so nobody is asked for money.') : 'Thank you for registering. Our accommodation team will call you to confirm the room and the amount.'
             : 'Thank you. See you at Khatu Shyam Ji.';
       if (r.payUrl) { $('payLink').href = r.payUrl; $('donePay').classList.remove('hidden'); }
       $('doneHelp').textContent = 'Please save this Form No.' + (r.emailed ? ' A copy has been emailed to you.' : '');
       if (team) {   // the team page then opens with this guest's ready WhatsApp message (payment link)
-        var pays = r.payUrl && !/^old/.test(team.access);
+        if (admin) {
+          sessionStorage.removeItem('teamAdmin');
+          if (r.closed && r.closed.length) $('doneMsg').insertAdjacentHTML('beforeend', '<p><b>' + esc(r.closed.join(', ')) + ' is closed.</b></p>');
+          if (r.notClosed && r.notClosed.length) $('doneMsg').insertAdjacentHTML('beforeend', '<p class="error">Not closed: ' + esc(r.notClosed.join(' ')) + '</p>');
+        }
+        var pays = r.payUrl && /^(all|upload)$/.test(team.access);
         if (pays) try { sessionStorage.setItem('teamDone', r.regId); } catch (e) { }
         $('doneHelp').insertAdjacentHTML('afterend', '<p><a class="btn" style="display:block;text-align:center;background:#2f7d4f;color:#fff;padding:12px;border-radius:8px;text-decoration:none;font-weight:600" id="teamBack" href="../team/">' + (pays ? 'Send WhatsApp to the guest' : 'Back to team page') + '</a></p>');
       }
